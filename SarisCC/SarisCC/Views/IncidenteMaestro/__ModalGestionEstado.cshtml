@@ -1,0 +1,210 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteMaestroModel
+
+
+<div class="modal-header bg-info text-white">
+    <h5 class="modal-title text-white">
+        @(Model.fiIDEstado == 11 ? "Poner en Pausa" : "Cerrar Incidente")</h5>
+    <button type="button" class="close" data-dismiss="modal">
+        <span>&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+
+    <input type="hidden" name="fiIDIncidente" value="@Model.fiIDIncidente" />
+    <input type="hidden" name="fcTipo" value="@Model.fiIDEstado" />
+    @Html.HiddenFor(m => m.fiIDIncidente, new { id = "fiIDIncidente" })
+    @Html.HiddenFor(m => m.fiIDEstado, new { id = "fiIDEstado" })
+    <div class="form-group">
+        <label class="control-label">DOCUMENTO (Suba imagenes,Word,Excel,Pdf para este ticket) </label>
+
+        <form id="Imagen-dropzone" action="@Url.Action("FormFileResponse","Base")" method="post" enctype="multipart/form-data" class="dropzone needsclick">
+            <div class="dz-message needsclick">
+
+                <div class="dz-icon">
+                    <i class="fal fa-cloud-upload text-muted mb-3"></i>
+                </div>
+                <div>
+                    <span class="dz-text">Arrastre Imagen</span>
+                    <p class="text-sm text-muted">O Click para elegirla manualmente</p>
+                </div>
+            </div>
+        </form>
+
+
+    </div>
+    @if (Model.fiIDEstado == 11 || Model.fiIDEstado == 4)
+    {
+        @* <div class="form-group"> *@
+        @*     <label>Motivo de pausa</label> *@
+        @*     <select name="fiMotivoEstado" id="fiMotivoEstado" class="form-control select2"> *@
+        @*         <option value="" disabled selected>Seleccione Una Opcion</option> *@
+        @*         @foreach (var item in ViewBag.ListaMotivos) *@
+        @*         { *@
+        @*             <option value="@item.Value">@item.Text</option> *@
+        @*         } *@
+        @*     </select> *@
+        @* </div> *@
+    }
+    @if (Model.fiIDEstado == 4)
+    {
+        <div class="form-group">
+            <label>Categoria Resolucion</label>
+            <select name="fiIDCategoriaResolucion" id="fiIDCategoriaResolucion" class="form-control select2">
+                <option value="" disabled selected>Seleccione Una Opcion</option>
+                @foreach (var item in ViewBag.CategoriaResolusion)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>SubCategoria Resolucion</label>
+            <select name="fiIDTipoIncidenteSolucion" id="fiIDTipoIncidenteSolucion" class="form-control select2">
+                <option value="" disabled selected>Seleccione Una Opcion</option>
+            </select>
+        </div>
+
+    }
+
+        <div class="form-group">
+            <label>Comentario</label>
+            @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+        </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-success" onclick="GestionarEstadoIncidente()">Guardar</button>
+</div>
+
+
+<script>
+
+    $('.select2').select2({ dropdownParent: $("#MyModalBig") });
+
+    $("#fiIDCategoriaResolucion").on("change", function () {
+        CambiarListadoSubCategoriaResolucion();
+    });
+
+    function CambiarListadoSubCategoriaResolucion(fiIdCategoria = 0){
+        cargarSelectDinamico(
+            "@Url.Action("SelectSubCategoriaResolucion", "LlenarCampos")", // acción en tu controlador
+            "fiIDCategoriaResolucion",  // input origen
+            "fiIDTipoIncidenteSolucion", // select destino
+            "fiIdCategoriaResolucion", // parámetro que espera el backend
+            null, // no necesitamos modal padre aquí
+            fiIdCategoria
+        );
+    }
+
+    // Función para cargar subcategorías por categoría
+    function CambiarListadoTipoIncidente(piIdTipo = 0) {
+        cargarSelectDinamico(
+            "@Url.Action("SelectSubCategoria", "LlenarCampos")", // acción en tu controlador
+            "fiIDCategoria",  // input origen
+            "fiIDTipoIncidente", // select destino
+            "fiIDCategoria", // parámetro que espera el backend
+            null, // no necesitamos modal padre aquí
+            piIdTipo
+        );
+    }
+
+    function ValidarGestion(){
+
+        let fbesValido = true;
+        const CamposGestion = [
+            "fcComentario"
+        ];
+        const fiEstado = parseInt($("#fiIDEstado").val());
+        //estos son los ids de los estados del Incidente, no me gusta hacer esto pero de momento se queda asi y luego vere como arreglarlo Edgardito 23/10/2025
+        if ([4, 11].includes(fiEstado)) {
+            CamposGestion.push("fiMotivoEstado");
+        }
+        if (fiEstado === 4) {
+            CamposGestion.push("fiIDCategoriaResolucion", "fiIDTipoIncidenteSolucion");
+        }
+
+        CamposGestion.forEach(fcitem => {
+            if (IsNullOrEmptyOr0($(`#${fcitem}`).val())) {
+                marcarError(fcitem);
+                fbesValido = false;
+            } else {
+                eliminarError(fcitem);
+            }
+        });
+        console.log(fbesValido);
+        if (!fbesValido) {
+            toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación");
+            return false;
+        }
+        return fbesValido;
+    }
+
+    function GestionarEstadoIncidente(){
+         if(!ValidarGestion()) return;
+
+         var formData = new FormData();
+         const fiEstado = parseInt($('#fiIDEstado').val());
+
+        formData.append("fiIDIncidente", $(`#fiIDIncidente`).val());
+        formData.append("fiIDEstado", $(`#fiIDEstado`).val());
+        formData.append("fcComentario", $(`#fcComentario`).val());
+        myDropzone.getAcceptedFiles().forEach(function (file, index) {
+            formData.append("Archivos", file); // Enviar todos los archivos como una colección
+        });
+        //estos de arriba siempre se enviara independientemente el estado en que se encuentre 
+
+
+        var motivo = $('#fiMotivoEstado').length > 0 ? $('#fiMotivoEstado').val() || 0 : 0;
+
+        formData.append("fiMotivoEstado", motivo);
+        formData.append("fiCategoriaResolucion", $('#fiIDCategoriaResolucion').val() || 0);
+        formData.append("fiSubCategoriaResolucion", $('#fiIDTipoIncidenteSolucion').val() || 0);
+        
+        console.log($('#fiIDCategoriaResolucion').val());
+        console.log($('#fiIDTipoIncidenteSolucion').val());
+
+
+
+        $.ajax({
+            url: "@Url.Action("GestionEstado", "IncidenteMaestro")",
+            type: "POST",
+            data: formData,//JSON.stringify(ticket),
+            contentType: false, // Necesario para enviar FormData
+            processData: false, // Evita el procesamiento de datos
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaIncidencias').DataTable().ajax.reload(null, false);
+                }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function (datae) {
+                console.log(datae);
+                toastr.error(datae.message, 'Edicion');
+                CerrarModal();
+            }
+        });
+
+
+    }
+
+
+
+    // Dropzone.autoDiscover = false;
+    var myDropzone = new Dropzone("#Imagen-dropzone", {
+        autoProcessQueue: false,
+        uploadMultiple: true,
+        parallelUploads: 10,
+        maxFiles: 10, // Límite opcional
+        acceptedFiles: null,//esto significa que acepta cualquier archivo  "image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.rar,.zip,.7z",
+        addRemoveLinks: true,
+        dictMaxFilesExceeded: "Límite máximo de archivos alcanzado",
+        dictInvalidFileType: "Tipo de archivo no válido",
+    });
+</script>
+

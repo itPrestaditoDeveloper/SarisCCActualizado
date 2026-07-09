@@ -1,0 +1,870 @@
+﻿@using SarisCC.AccesoDatos.Modelos.DashBoard
+@model DashboardPrincipalModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box page-title-box-dark">
+            <h4 class="page-title">DashBoard</h4>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Saris</a></li>
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Home</a></li>
+                <li class="breadcrumb-item active">DashBoard</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+
+    <!-- ===================== CARDS KPI ===================== -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary mini-stat position-relative">
+                <div class="card-body">
+                    <div class="mini-stat-desc">
+                        <h6 class="text-uppercase verti-label text-white-50">Activos</h6>
+                        <div class="text-white">
+                            <h6 class="text-uppercase mt-0 text-white-50">Incidentes</h6>
+                            <h3 class="mb-3 mt-0" id="kpiActivos">@Model.fiActivos</h3>
+                        </div>
+                        <div class="mini-stat-icon">
+                            <i class="mdi mdi-cube-outline display-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-danger mini-stat position-relative">
+                <div class="card-body">
+                    <div class="mini-stat-desc">
+                        <h6 class="text-uppercase verti-label text-white-50">Atrasados</h6>
+                        <div class="text-white">
+                            <h6 class="text-uppercase mt-0 text-white-50">con un 1 o Mas Dias </h6>
+                            <h3 class="mb-3 mt-0" id="kpiActivos1d">@Model.fiActivos1d</h3>
+                        </div>
+                        <div class="mini-stat-icon">
+                            <i class="mdi mdi-buffer display-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning mini-stat position-relative">
+                <div class="card-body">
+                    <div class="mini-stat-desc">
+                        <h6 class="text-uppercase verti-label text-white-50">Atrasados</h6>
+                        <div class="text-white">
+                            <h6 class="text-uppercase mt-0 text-white-50">Con 1 o mas Semanas </h6>
+                            <h3 class="mb-3 mt-0" id="kpiActivos7d">@Model.fiActivos7d</h3>
+                        </div>
+                        <div class="mini-stat-icon">
+                            <i class="mdi mdi-tag-text-outline display-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success mini-stat position-relative">
+                <div class="card-body">
+                    <div class="mini-stat-desc">
+                        <h6 class="text-uppercase verti-label text-white-50">Atrasados</h6>
+                        <div class="text-white">
+                            <h6 class="text-uppercase mt-0 text-white-50">Con uno o Mas Meses</h6>
+                            <h3 class="mb-3 mt-0" id="kpiActivos30d">@Model.fiActivos30d</h3>
+                        </div>
+                        <div class="mini-stat-icon">
+                            <i class="mdi mdi-briefcase-check display-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== FILTRO POR PAIS ===================== -->
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-12">
+            <div class="card mb-0">
+                <div class="card-body" style="padding: 15px 20px;">
+                    <div class="form-row align-items-center">
+                        <div class="col-auto">
+                            <label for="filtroPais" class="mb-0 mr-2 font-weight-bold">
+                                <i class="mdi mdi-earth"></i> Pais:
+                            </label>
+                        </div>
+                        <div class="col-auto" style="min-width:260px;">
+                            <select id="filtroPais" class="form-control form-control-sm">
+                                <option value="">Todos los paises</option>
+                                <!-- los demas se cargan via JS al iniciar -->
+                            </select>
+                        </div>
+                        <div class="col-auto">
+                            <small id="filtroIndicador" class="text-muted">Mostrando: <strong>Todos los paises</strong></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- end row -->
+    <!-- ===================== GRAFICAS FILA 1 ===================== -->
+    <div class="row">
+        <!-- Tendencia 30 dias (linea) -->
+        <div class="col-xl-8">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-4">Incidentes creados (ultimos 30 dias)</h4>
+                    <div style="position:relative; height:300px;">
+                        <canvas id="chartTendencia"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Por estado (dona) -->
+        <div class="col-xl-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-4">Activos por estado</h4>
+                    <div style="position:relative; height:300px;">
+                        <canvas id="chartEstado"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== GRAFICAS FILA 2 ===================== -->
+    <div class="row">
+        <!-- Por prioridad (barras) -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-4">Activos por prioridad</h4>
+                    <div style="position:relative; height:300px;">
+                        <canvas id="chartPrioridad"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Por area (barras horizontales) -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-4">Carga por area (Top 10)</h4>
+                    <div style="position:relative; height:300px;">
+                        <canvas id="chartArea"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== COMPARATIVAS - FILA 1 ===================== -->
+    <div class="row">
+        <!-- Comparativo pendientes por fecha y estado -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-1">
+                        <span class="text-muted font-14">Comparativo</span> INCIDENTES PENDIENTES POR FECHA
+                    </h4>
+                    <div style="position:relative; height:340px;">
+                        <canvas id="chartFechaEstado"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Comparativo pendientes por fecha y prioridad -->
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-1">
+                        <span class="text-muted font-14">Comparativo</span> INCIDENTES PENDIENTES POR PRIORIDAD
+                    </h4>
+                    <div style="position:relative; height:340px;">
+                        <canvas id="chartFechaPrioridad"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== COMPARATIVAS - REGIONES (pie + tabla) ===================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-1">
+                        <span class="text-muted font-14">Comparativo</span> INCIDENTES PENDIENTES POR REGIONES
+                    </h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div style="position:relative; height:340px;">
+                                <canvas id="chartRegionPie"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="table-responsive" style="max-height:340px;">
+                                <table id="tablaRegiones" class="table table-sm table-bordered table-striped mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Region</th>
+                                            <th class="text-center">Menos 24h</th>
+                                            <th class="text-center">1 a 3 dias</th>
+                                            <th class="text-center">1 semana</th>
+                                            <th class="text-center">Mas 1 sem</th>
+                                            <th class="text-center">Mas 1 mes</th>
+                                            <th class="text-center">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== COMPARATIVAS - AREA ASIGNADA (barras + pie) ===================== -->
+    <div class="row">
+        <!-- Barras horizontales apiladas por estado -->
+        <div class="col-xl-7">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-1">
+                        <span class="text-muted font-14">Comparativo</span> INCIDENTES PENDIENTES POR AREA ASIGNADA
+                    </h4>
+                    <div style="position:relative; height:400px;">
+                        <canvas id="chartAreaEstado"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pie porcentual por area -->
+        <div class="col-xl-5">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mt-0 header-title mb-1">
+                        <span class="text-muted font-14">Comparativo</span> % INCIDENTES PENDIENTES POR AREA ASIGNADA
+                    </h4>
+                    <div style="position:relative; height:400px;">
+                        <canvas id="chartAreaPie"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <!-- Chart.js (ya disponible en wwwroot/plugins) -->
+    <!-- Chart.js 4 (descargado localmente en wwwroot/plugins/chartjs4/) -->
+    <script src="~/plugins/chartjs4/chart.umd.min.js"></script>
+
+    <script>
+        // Paleta de colores reutilizable
+        const paleta = [
+            '#5b69bc', '#ec4561', '#f9c851', '#1cbb8c', '#3bafda',
+            '#f1556c', '#6c757d', '#fa6e54', '#35b8e0', '#8a4f9e'
+        ];
+
+        // ===== ESTADO GLOBAL DEL DASHBOARD =====
+        // Filtro de pais actual (null = todos). Cambia con el <select> arriba.
+        let paisIdActual = null;
+
+        // Instancias activas de Chart para poder destruirlas al recargar.
+        const instanciasChart = {};
+
+        // Helper: agrega ?idPais=X a una URL si hay pais seleccionado.
+        function urlConPais(url) {
+            if (paisIdActual === null || paisIdActual === undefined || paisIdActual === '') return url;
+            return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'idPais=' + encodeURIComponent(paisIdActual);
+        }
+
+        // Destruye una instancia anterior si existe (para evitar fugas y solapados).
+        function destruirSiExiste(canvasId) {
+            if (instanciasChart[canvasId]) {
+                try { instanciasChart[canvasId].destroy(); } catch (e) {}
+                delete instanciasChart[canvasId];
+            }
+            // Limpiar canvas por las dudas (borra el "Sin datos" anterior)
+            const cv = document.getElementById(canvasId);
+            if (cv) {
+                const ctx = cv.getContext('2d');
+                ctx.clearRect(0, 0, cv.width, cv.height);
+            }
+        }
+
+        // Helper: GET json simple. Siempre devuelve un array (vacio si falla).
+        function cargarJson(url) {
+            return fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(r => r.ok ? r.json() : [])
+                .then(d => Array.isArray(d) ? d : [])
+                .catch(() => []);
+        }
+
+        // Convierte a numero entero seguro (acepta string "5", null, undefined, etc).
+        function n(v) {
+            var x = parseInt(v, 10);
+            return isNaN(x) ? 0 : x;
+        }
+
+        // Muestra "Sin datos" sobre el canvas si no hay nada que graficar.
+        function tieneDatos(arr, canvasId) {
+            if (Array.isArray(arr) && arr.length > 0) return true;
+            const canvas = document.getElementById(canvasId);
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.save();
+                ctx.fillStyle = '#888';
+                ctx.font = '14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Sin datos para mostrar', canvas.width / 2, canvas.height / 2);
+                ctx.restore();
+            }
+            return false;
+        }
+
+        // Envuelve la creacion de una grafica en try/catch para que un error
+        // en una NO bloquee las demas. Loguea el problema y muestra "Error" en el canvas.
+        function dibujarSeguro(canvasId, etiqueta, accion) {
+            try {
+                accion();
+            } catch (err) {
+                console.error('Error dibujando ' + etiqueta + ':', err);
+                const canvas = document.getElementById(canvasId);
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.save();
+                    ctx.fillStyle = '#c0392b';
+                    ctx.font = '13px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('No se pudo dibujar la grafica', canvas.width / 2, canvas.height / 2);
+                    ctx.restore();
+                }
+            }
+        }
+
+        // ============================================================
+        // FUNCION PRINCIPAL: dibuja TODAS las graficas con el filtro actual.
+        // Se llama al cargar la pagina y cada vez que cambia el <select> de pais.
+        // ============================================================
+        function dibujarTodasLasGraficas() {
+
+        // Limpiar TODAS las instancias previas de una sola vez al recargar.
+        // Esto evita estados raros donde una grafica vieja interfiere con la nueva.
+        console.log('[DASHBOARD] Redibujando con paisIdActual =', paisIdActual);
+        Object.keys(instanciasChart).forEach(canvasId => {
+            try { instanciasChart[canvasId].destroy(); } catch (e) {}
+            delete instanciasChart[canvasId];
+            const cv = document.getElementById(canvasId);
+            if (cv) {
+                const ctx = cv.getContext('2d');
+                ctx.clearRect(0, 0, cv.width, cv.height);
+            }
+        });
+
+        // Actualizar KPIs cards (numero arriba) con el pais seleccionado.
+        // NOTA: este endpoint devuelve un OBJETO, no array. Por eso NO uso cargarJson
+        // (que convierte no-arrays a [] como medida defensiva), uso fetch directo.
+        fetch(urlConPais('@Url.Action("GetCardsPrincipal", "Home")'), {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        }).then(r => r.ok ? r.json() : null).then(data => {
+            if (!data || typeof data !== 'object') return;
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = n(v); };
+            set('kpiActivos',    data.fiActivos);
+            set('kpiActivos1d',  data.fiActivos1d);
+            set('kpiActivos7d',  data.fiActivos7d);
+            set('kpiActivos30d', data.fiActivos30d);
+        }).catch(err => console.error('Error GetCardsPrincipal:', err));
+
+        // ---------- 1) TENDENCIA 30 DIAS (linea) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaTendencia30d", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartTendencia")) return;
+            destruirSiExiste('chartTendencia');
+            const ctx = document.getElementById('chartTendencia').getContext('2d');
+            instanciasChart['chartTendencia'] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.map(d => d.fcFechaLabel),
+                    datasets: [{
+                        label: 'Incidentes creados',
+                        data: data.map(d => n(d.fiTotal)),
+                        borderColor: '#5b69bc',
+                        backgroundColor: 'rgba(91,105,188,0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaTendencia30d:', err));
+
+        // ---------- 2) POR ESTADO (dona) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorEstado", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartEstado")) return;
+            destruirSiExiste('chartEstado');
+            const ctx = document.getElementById('chartEstado').getContext('2d');
+            instanciasChart['chartEstado'] = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(d => d.fcNombreEstado),
+                    datasets: [{
+                        data: data.map(d => n(d.fiTotal)),
+                        backgroundColor: data.map((d, i) => paleta[i % paleta.length])
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaPorEstado:', err));
+
+        // ---------- 3) POR PRIORIDAD (barras verticales) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorPrioridad", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartPrioridad")) return;
+            destruirSiExiste('chartPrioridad');
+            const ctx = document.getElementById('chartPrioridad').getContext('2d');
+            instanciasChart['chartPrioridad'] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.fcNombrePrioridad),
+                    datasets: [{
+                        label: 'Incidentes',
+                        data: data.map(d => n(d.fiTotal)),
+                        backgroundColor: data.map((d, i) => paleta[i % paleta.length])
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaPorPrioridad:', err));
+
+        // ---------- 4) POR AREA (barras horizontales) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorArea", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartArea")) return;
+            destruirSiExiste('chartArea');
+            const ctx = document.getElementById('chartArea').getContext('2d');
+            instanciasChart['chartArea'] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.fcNombreArea),
+                    datasets: [{
+                        label: 'Incidentes',
+                        data: data.map(d => n(d.fiTotal)),
+                        backgroundColor: data.map((d, i) => paleta[i % paleta.length])
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',  // <-- barras horizontales en Chart.js 4
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { ticks: { precision: 0 }, beginAtZero: true } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaPorArea:', err));
+
+        // ============================================================
+        // GRAFICAS COMPARATIVAS
+        // ============================================================
+
+        // Colores por estado y por prioridad (consistentes con la imagen)
+        const coloresEstado = {
+            'Creado':    '#ec4561',
+            'Asignado':  '#5b69bc',
+            'En proceso':'#f9c851',
+            'Pausado':   '#6c757d',
+            'Resuelto':  '#1cbb8c',
+            'Reasignado':'#3bafda',
+            'Validado':  '#35b8e0'
+        };
+        const coloresPrioridad = {
+            'Bajo':    '#6c757d',
+            'Medio':   '#1cbb8c',
+            'Alto':    '#f9c851',
+            'Critico': '#ec4561',
+            'Crítico': '#ec4561'
+        };
+        function colorPorNombre(diccionario, nombre, fallbackIndex) {
+            return diccionario[nombre] || paleta[fallbackIndex % paleta.length];
+        }
+
+        // Helper: transforma un array plano [{fcRango, fcNombreXxx, fiTotal}, ...]
+        // en datos para Chart.js de barras agrupadas (un dataset por categoria).
+        function pivotarRangoCategoria(data, claveCategoria, ordenRangos, ordenCategorias) {
+            // Rangos en el orden deseado
+            const rangos = ordenRangos.filter(r => data.some(d => d.fcRango === r));
+            // Categorias en el orden definido (si no se pasa, las que aparezcan)
+            let categorias = ordenCategorias
+                ? ordenCategorias.filter(c => data.some(d => d[claveCategoria] === c))
+                : Array.from(new Set(data.map(d => d[claveCategoria])));
+            // Asegurar que cualquier categoria que aparezca pero no este en el orden tambien se incluya
+            data.forEach(d => {
+                if (!categorias.includes(d[claveCategoria])) categorias.push(d[claveCategoria]);
+            });
+            return { rangos, categorias };
+        }
+
+        // ---------- 5) COMPARATIVO POR FECHA Y ESTADO (barras agrupadas) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorFechaEstado", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartFechaEstado")) return;            const ordenRangos = ['Menos de 24 Horas','1 a 3 Dias','1 Semana','Mas de 1 Semana','Mas de 1 Mes'];
+            const ordenEstados = ['Creado','Asignado','En proceso','Pausado','Resuelto','Reasignado','Validado'];
+            const { rangos, categorias } = pivotarRangoCategoria(data, 'fcNombreEstado', ordenRangos, ordenEstados);
+
+            const datasets = categorias.map((est, i) => ({
+                label: est,
+                backgroundColor: colorPorNombre(coloresEstado, est, i),
+                data: rangos.map(r => {
+                    const found = data.find(d => d.fcRango === r && d.fcNombreEstado === est);
+                    return found ? n(found.fiTotal) : 0;
+                })
+            }));
+
+            destruirSiExiste('chartFechaEstado');
+            instanciasChart['chartFechaEstado'] = new Chart(document.getElementById('chartFechaEstado').getContext('2d'), {
+                type: 'bar',
+                data: { labels: rangos, datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaPorFechaEstado:', err));
+
+        // ---------- 6) COMPARATIVO POR FECHA Y PRIORIDAD (barras agrupadas) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorFechaPrioridad", "Home")')).then(data => {
+            if (!tieneDatos(data, "chartFechaPrioridad")) return;            const ordenRangos = ['Menos de 24 Horas','1 a 3 Dias','1 Semana','Mas de 1 Semana','Mas de 1 Mes'];
+            const ordenPrioridades = ['Bajo','Medio','Alto','Critico','Crítico','Sin Prioridad'];
+            const { rangos, categorias } = pivotarRangoCategoria(data, 'fcNombrePrioridad', ordenRangos, ordenPrioridades);
+
+            const datasets = categorias.map((pri, i) => ({
+                label: pri,
+                backgroundColor: colorPorNombre(coloresPrioridad, pri, i),
+                data: rangos.map(r => {
+                    const found = data.find(d => d.fcRango === r && d.fcNombrePrioridad === pri);
+                    return found ? n(found.fiTotal) : 0;
+                })
+            }));
+
+            destruirSiExiste('chartFechaPrioridad');
+            instanciasChart['chartFechaPrioridad'] = new Chart(document.getElementById('chartFechaPrioridad').getContext('2d'), {
+                type: 'bar',
+                data: { labels: rangos, datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                }
+            });
+        })
+        .catch(err => console.error('Error GraficaPorFechaPrioridad:', err));
+
+        // ---------- 7) POR REGION (pie + tabla con breakdown) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorRegion", "Home")')).then(data => {
+            // DEBUG: ver que esta llegando del backend
+            console.log('[DEBUG GraficaPorRegion] data:', data);
+
+            if (!Array.isArray(data)) data = [];
+
+            // Detectar nombres de region duplicados y desambiguarlos con el ID.
+            // Esto pasa cuando la tabla Regiones tiene registros con el mismo
+            // fcNombreRegion (ej: dos "NORTE" con IDs distintos), lo cual
+            // confunde a Chart.js y dispara "Cannot read properties of undefined".
+            const conteoNombres = {};
+            data.forEach(d => {
+                const nm = d.fcNombreRegion || 'Sin Nombre';
+                conteoNombres[nm] = (conteoNombres[nm] || 0) + 1;
+            });
+
+            // ---- Pie ---- (try/catch propio para que no afecte al resto)
+            try {
+                const conDatos = data
+                    .filter(d => n(d.fiTotal) > 0)
+                    .map(d => {
+                        const nm = d.fcNombreRegion || 'Sin Nombre';
+                        // Si el nombre se repite, agregamos el ID entre parentesis
+                        const etiqueta = conteoNombres[nm] > 1
+                            ? `${nm} (#${d.fiIDRegion})`
+                            : nm;
+                        return { nombre: etiqueta, total: n(d.fiTotal) };
+                    });
+
+                console.log('[DEBUG GraficaPorRegion] regiones con datos:', conDatos.length, conDatos);
+
+                if (conDatos.length > 0 && tieneDatos(conDatos, "chartRegionPie")) {
+                    // Logs adicionales para detectar valores raros
+                    console.log('[DEBUG] labels:', conDatos.map(x => x.nombre));
+                    console.log('[DEBUG] data nums:', conDatos.map(x => x.total));
+                    console.log('[DEBUG] tipos:', conDatos.map(x => typeof x.total));
+
+                    destruirSiExiste('chartRegionPie');
+
+                    // Bug conocido de Chart.js 2.x: doughnut con UN SOLO slice trunca.
+                    // Si hay 1 sola region, dibujamos un grafico de barras en su lugar.
+                    const usarBarras = conDatos.length === 1;
+                    instanciasChart['chartRegionPie'] = new Chart(document.getElementById('chartRegionPie').getContext('2d'), {
+                        type: usarBarras ? 'bar' : 'doughnut',
+                        data: {
+                            labels: conDatos.map(x => x.nombre),
+                            datasets: [{
+                                label: 'Incidentes',
+                                data: conDatos.map(x => x.total),
+                                backgroundColor: conDatos.map((x, i) => paleta[i % paleta.length])
+                            }]
+                        },
+                        options: usarBarras ? {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                        } : {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+                        }
+                    });
+                }
+            } catch (errPieReg) {
+                console.error('[chartRegionPie] error al dibujar pie:', errPieReg);
+            }
+
+            // ---- Tabla ---- (try/catch propio)
+            try {
+                const tbody = document.querySelector('#tablaRegiones tbody');
+                if (!tbody) {
+                    console.warn('[GraficaPorRegion] No se encontro #tablaRegiones tbody');
+                    return;
+                }
+                tbody.innerHTML = '';
+
+                const totalGlobal = data.reduce((a, b) => a + n(b.fiTotal), 0);
+
+                data.forEach(d => {
+                    const m24  = n(d.fiMenos24h);
+                    const d13  = n(d.fi1a3Dias);
+                    const sem1 = n(d.fi1Semana);
+                    const sem2 = n(d.fiMas1Semana);
+                    const mes  = n(d.fiMas1Mes);
+                    const tot  = n(d.fiTotal);
+                    const pct  = totalGlobal > 0 ? ((tot / totalGlobal) * 100).toFixed(2) : '0.00';
+
+                    // Mismo criterio que en el pie: desambiguar duplicados con ID
+                    const nm = d.fcNombreRegion || 'Sin Nombre';
+                    const etiquetaTabla = conteoNombres[nm] > 1
+                        ? `${nm} (#${d.fiIDRegion})`
+                        : nm;
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${etiquetaTabla}</td>
+                        <td class="text-center">${m24}</td>
+                        <td class="text-center">${d13}</td>
+                        <td class="text-center">${sem1}</td>
+                        <td class="text-center">${sem2}</td>
+                        <td class="text-center">${mes}</td>
+                        <td class="text-center"><strong>${tot}</strong> <small class="text-muted">(${pct}%)</small></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                const sum = k => data.reduce((a, b) => a + n(b[k]), 0);
+                const trTot = document.createElement('tr');
+                trTot.style.fontWeight = 'bold';
+                trTot.style.background = '#f5f5f5';
+                trTot.innerHTML = `
+                    <td>TOTAL</td>
+                    <td class="text-center">${sum('fiMenos24h')}</td>
+                    <td class="text-center">${sum('fi1a3Dias')}</td>
+                    <td class="text-center">${sum('fi1Semana')}</td>
+                    <td class="text-center">${sum('fiMas1Semana')}</td>
+                    <td class="text-center">${sum('fiMas1Mes')}</td>
+                    <td class="text-center">${totalGlobal}</td>
+                `;
+                tbody.appendChild(trTot);
+            } catch (errTablaReg) {
+                console.error('[tablaRegiones] error al llenar tabla:', errTablaReg);
+            }
+        })
+        .catch(err => console.error('Error GraficaPorRegion:', err));
+
+        // ---------- 8) POR AREA Y ESTADO (barras horizontales apiladas + pie) ----------
+        cargarJson(urlConPais('@Url.Action("GraficaPorAreaEstado", "Home")')).then(data => {
+            // DEBUG
+            console.log('[DEBUG GraficaPorAreaEstado] data:', data);
+            console.log('[DEBUG GraficaPorAreaEstado] primeras 3 filas:', data.slice(0, 3));
+
+            if (!Array.isArray(data)) data = [];
+            if (!tieneDatos(data, "chartAreaEstado")) return;
+
+            // Areas unicas (filtrar valores undefined/null por las dudas)
+            const areas = Array.from(new Set(
+                data.map(d => d.fcNombreArea).filter(x => x != null && x !== '')
+            ));
+            const estados = Array.from(new Set(
+                data.map(d => d.fcNombreEstado).filter(x => x != null && x !== '')
+            ));
+
+            console.log('[DEBUG] areas unicas:', areas.length, areas);
+            console.log('[DEBUG] estados unicos:', estados.length, estados);
+
+            // Total por area
+            const totalPorArea = areas.map(a => ({
+                area: a,
+                total: data.filter(d => d.fcNombreArea === a).reduce((s, d) => s + n(d.fiTotal), 0)
+            })).sort((x, y) => y.total - x.total);
+
+            const areasOrdenadas = totalPorArea.map(x => x.area);
+
+            // ---- Barras horizontales apiladas ---- (en try/catch propio)
+            try {
+                // Construir datasets pero FILTRAR los que tienen todo ceros.
+                // Chart.js 2.x con horizontalBar apilado revienta si un dataset
+                // tiene puros ceros (error "Cannot read properties of undefined").
+                const datasets = estados.map((est, i) => {
+                    const color = colorPorNombre(coloresEstado, est, i);
+                    const datos = areasOrdenadas.map(a => {
+                        const f = data.find(d => d.fcNombreArea === a && d.fcNombreEstado === est);
+                        return f ? n(f.fiTotal) : 0;
+                    });
+                    return {
+                        label: est || 'Sin estado',
+                        backgroundColor: color || '#999',
+                        data: datos,
+                        _suma: datos.reduce((a, b) => a + b, 0)  // helper para filtrar
+                    };
+                }).filter(ds => ds._suma > 0)              // <-- KEY: solo estados con datos
+                  .map(ds => { delete ds._suma; return ds; }); // limpiar el helper
+
+                console.log('[DEBUG] datasets con datos:', datasets.length, datasets.map(d => d.label));
+
+                if (datasets.length === 0) {
+                    tieneDatos([], "chartAreaEstado");  // muestra "sin datos"
+                } else {
+                    destruirSiExiste('chartAreaEstado');
+                    instanciasChart['chartAreaEstado'] = new Chart(document.getElementById('chartAreaEstado').getContext('2d'), {
+                        type: 'bar',
+                        data: { labels: areasOrdenadas, datasets: datasets },
+                        options: {
+                            indexAxis: 'y',  // <-- barras horizontales en Chart.js 4
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'top' } },
+                            scales: {
+                                x: { stacked: true, ticks: { precision: 0 }, beginAtZero: true },
+                                y: { stacked: true, ticks: { font: { size: 10 } } }
+                            }
+                        }
+                    });
+                }
+            } catch (errBarras) {
+                console.error('[chartAreaEstado] error al dibujar barras:', errBarras);
+            }
+
+            // ---- Pie porcentual por area ---- (en try/catch propio)
+            try {
+                const areasConDatos = totalPorArea.filter(x => x.total > 0);
+                if (areasConDatos.length > 0) {
+                    destruirSiExiste('chartAreaPie');
+
+                    // Bug Chart.js 2.x: doughnut con 1 solo slice trunca. Usar barras.
+                    const usarBarras = areasConDatos.length === 1;
+                    instanciasChart['chartAreaPie'] = new Chart(document.getElementById('chartAreaPie').getContext('2d'), {
+                        type: usarBarras ? 'bar' : 'doughnut',
+                        data: {
+                            labels: areasConDatos.map(x => x.area),
+                            datasets: [{
+                                label: 'Incidentes',
+                                data: areasConDatos.map(x => x.total),
+                                backgroundColor: areasConDatos.map((x, i) => paleta[i % paleta.length])
+                            }]
+                        },
+                        options: usarBarras ? {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { y: { ticks: { precision: 0 }, beginAtZero: true } }
+                        } : {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+                        }
+                    });
+                }
+            } catch (errPie) {
+                console.error('[chartAreaPie] error al dibujar pie:', errPie);
+            }
+        })
+        .catch(err => console.error('Error GraficaPorAreaEstado:', err));
+
+        } // <-- cierre de dibujarTodasLasGraficas()
+
+        // ============================================================
+        // INICIALIZACION: cargar paises en el <select> y manejar el cambio
+        // ============================================================
+        (function initFiltroPais() {
+            const sel = document.getElementById('filtroPais');
+            const indicador = document.getElementById('filtroIndicador');
+
+            // 1) Cargar lista de paises
+            cargarJson('@Url.Action("GetPaises", "Home")').then(paises => {
+                if (!Array.isArray(paises)) paises = [];
+                paises.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.fiIDPais;
+                    opt.textContent = p.fcNombrePais;
+                    sel.appendChild(opt);
+                });
+            }).catch(err => console.error('Error GetPaises:', err));
+
+            // 2) Al cambiar la seleccion, refrescar dashboard
+            sel.addEventListener('change', function () {
+                const v = this.value;
+                paisIdActual = (v === '' || v === null) ? null : parseInt(v, 10);
+                if (indicador) {
+                    const label = this.options[this.selectedIndex].text;
+                    indicador.innerHTML = 'Mostrando: <strong>' + label + '</strong>';
+                }
+                dibujarTodasLasGraficas();
+            });
+        })();
+
+        // 3) Carga inicial
+        dibujarTodasLasGraficas();
+    </script>
+}

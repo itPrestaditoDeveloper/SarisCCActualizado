@@ -1,0 +1,333 @@
+﻿@{
+    ViewData["Title"] = "Incidentes";
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Incidentes</h4>
+            <button class="btn btn-primary" id="btnNuevo" onclick="EdInsertarIncidente()">Nuevo Incidente</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+
+                    <table id="tablaIncidencias" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Estado</th>
+                                <th>Titulo</th>
+                                <th>Descripcion</th>
+                                <th>Solicitante</th>
+                                <th>Area Solicitante</th>
+                                <th>Usuario Asignado</th>
+                                <th>Area Asignada</th>
+                                <th>Categoria Apertura</th>
+                                <th>SubCategoria Apertura</th>
+                                <th>Urgencia</th>
+                                <th>Impacto</th>
+                                <th>Prioridad</th>
+                                <th>SLA</th>
+                                <th>Usuarios Afectados</th>
+                                <th>Clasificacion CI</th>
+                                <th>CI</th>
+                                <th>Servicios Afectados</th>
+                                <th>Pais</th>
+                                <th>Region</th>
+                                <th>Ciudad</th>
+                                <th>Longitud</th>
+                                <th>SLA Cumplido</th>
+                                <th>Fecha de Alarma/Deteccion</th>
+                                <th>Fecha Creacion Solicitud</th>
+                                <th>Fecha Ultima Actualizacion</th>
+                                <th>Usuario Ultima Actualizacion</th>
+                                <th>Tiempo Transcurrido</th>
+                                <th>Motivo Pausa</th>
+
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var fiidMasAlto = 0;
+
+        var tablaIncidencias = $('#tablaIncidencias').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            autoWidth: false,
+            responsive: false,
+            scrollX: true,
+            //scrollY: '60vh',
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Ultimo" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            order: [[2, "desc"]],
+            ajax: {
+                url: '@Url.Action("ListadoIncidencias", "IncidenteMaestro")',
+                method: "GET",
+                dataSrc: function (data) {return data;}
+            },
+            columns: [
+                {
+                    data: null,
+                    className: "text-center",
+                    render: function (data) {
+                        return `
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-success btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="mdi mdi-drag-vertical"></i> Acciones
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="EdInsertarIncidente(${data.fiIDIncidente})">
+                                            <i class="mdi mdi-pencil"></i> Editar
+                                        </a>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalReasignar(${data.fiIDIncidente},7)">
+                                            <i class="mdi mdi-swap-horizontal"></i> Reasignar Área
+                                        </a>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalReasignar(${data.fiIDIncidente},2,${data.fiIDAreaAsignada})">
+                                            <i class="mdi mdi-account-plus"></i> Asignar Usuario
+                                        </a>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalGestion(${data.fiIDIncidente},11)">
+                                            <i class="mdi mdi-pause-circle"></i> Poner en Espera
+                                        </a>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalGestion(${data.fiIDIncidente},3)">
+                                            <i class="mdi mdi-play-circle"></i> Poner en Atención
+                                        </a>
+                                        <a class="dropdown-item text-primary" href="javascript:void(0);" onclick="AbrirModalGestion(${data.fiIDIncidente},4)">
+                                            <i class="mdi mdi-check-decagram"></i> Validar
+                                        </a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="javascript:void(0);" onclick="AbrirModalGestion(${data.fiIDIncidente},5)">
+                                            <i class="mdi mdi-close-circle"></i> Cerrar
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                    }
+                },
+                {
+                    data: null,
+                    render: function(data){
+                        return `<a href="javascript:void(0)" onclick="verBitacora(${data.fiIDIncidente})"> <span class="btn-sm btn-block  badge badge-${data.fcClasseColor}">${data.fcNombreEstado}</span> </a>`;
+                    }
+                },
+                {
+                    data: null,
+                    render:function(data){
+
+                        return `${data.fcCodigoIncidente} | ${data.fcTituloIncidente}`;
+                    }
+                },
+                { data: 'fcDescripcionIncidente' },
+                { data: 'fcUsuarioSolicitante' },
+                { data: 'fcAreaSolicitante' },
+                { data: 'fcUsuarioAsignado' },
+                { data: 'fcAreaAsignada' },
+                { data: 'fcNombreCategoria' },
+                { data: 'fcNombreTipo' },
+                { data: 'fcNombreUrgencia' },
+                { data: 'fcNombreImpacto' },
+                { data: 'fcNombrePrioridad' },
+                {
+                    data: 'fdFechaLimiteSLA', // SLA: fecha limite de atencion
+                    className: "text-center",
+                    render: function (data){
+                      return data ? formatearFecha(data) : '';
+                    }
+                },
+                {
+                    data: null,// Usuarios afectados (no hay tabla de origen en la BD)
+                    className: "text-center",
+                    render: function (data){
+                      return '';
+                    }
+                },
+                {
+                    data: 'fcClasificacionCI',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcCIs',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcServiciosAfectados',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcPais',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcRegion',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcCiudad',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcLongitud',
+                    className: "text-center",
+                    render: function (data){
+                      return data || '';
+                    }
+                },
+                {
+                    data: 'fcSLACumplido',
+                    className: "text-center",
+                    render: function (data){
+                      if (!data) return '';
+                      var color = 'secondary';
+                      if (data === 'Cumplido')  color = 'success';
+                      else if (data === 'Vencido')   color = 'danger';
+                      else if (data === 'En tiempo') color = 'info';
+                      return `<span class="badge badge-${color}">${data}</span>`;
+                    }
+                },
+                { data: 'fdFechaAlarmaDeteccion' },
+                { data: 'fdFechaCreacion' },
+                { data: 'fdFechaModificacion' },
+                { data: 'fcUsuarioModificador' },
+                {
+                    data: 'fdFechaCreacion',// Tiempo transcurrido desde creacion
+                    className: "text-center",
+                    render: function (data){
+                      return data ? tiempoTranscurrido(data) : '';
+                    }
+                },
+                { data: 'fcNombreMotivo' }
+
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Saris Impactos", filename: "Impactos", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'csvHtml5',   text: 'CSV',   className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'copyHtml5',  text: 'Copiar',className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'print',      text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1, 2] } }
+            ],
+        });
+
+
+
+        function EdInsertarIncidente(fiIDIncidente = 0){
+            $.ajax({
+                url: "@Url.Action("EdInsertarIncidenteModal", "IncidenteMaestro")",
+                method: "get",
+                data:{fiid:fiIDIncidente},
+                success: function (resp) {
+                    //console.log(resp);
+                    ShowModalBigScroll(resp);
+                    
+                },
+                error: function (datae) { 
+                    alert("Error"); 
+                    CerrarModal();
+                }
+            })
+        }
+
+        function AbrirModalReasignar(fiIdIncidente, fiIdEstado,fiIdArea = 0) {
+            $.ajax({
+                url: '@Url.Action("_ModalReasignar", "IncidenteMaestro")',
+                data: { fiIDIncidente: fiIdIncidente, fiIdEstado: fiIdEstado,fiIdArea: fiIdArea },
+                success: function (html) {
+                    ShowModalBigScroll(html); // función global que ya usas
+                },
+                error: function () {
+                    toastr.error("Error al cargar el modal de reasignación.");
+                }
+            });
+        }
+
+        function AbrirModalGestion(fiId, fiEstado) {
+            $.ajax({
+                url: '@Url.Action("__ModalGestionEstado", "IncidenteMaestro")',
+                data: { fiIdIncidente: fiId, fiIdEstado: fiEstado },
+                success: function (html) {
+                    ShowModalBigScroll(html);
+                },
+                error: function () {
+                    toastr.error("Error al cargar el modal de gestión de estado.");
+                }
+            });
+        }
+
+        function verBitacora(fiIdIncidente){
+            console.log(`entro en esta funcion`);
+            $.ajax({
+                url: '@Url.Action("BitacoraIncidente", "IncidenteMaestro")',
+                data: { fiIdIncidente: fiIdIncidente},
+                success: function (html) {
+                    ShowModalDerecho(html);
+                },
+                error: function () {
+                    toastr.error("Error al cargar el modal de gestión de estado.");
+                }
+            });
+        }
+
+
+        function tiempoTranscurrido(valor) {
+            var inicio = new Date(valor);
+            if (isNaN(inicio)) return '';
+            var ms = Date.now() - inicio.getTime();
+            if (ms < 0) ms = 0;
+            var totalMin = Math.floor(ms / 60000);
+            var dias = Math.floor(totalMin / 1440);
+            var horas = Math.floor((totalMin % 1440) / 60);
+            var mins = totalMin % 60;
+            if (dias > 0) return `${dias}d ${horas}h`;
+            if (horas > 0) return `${horas}h ${mins}m`;
+            return `${mins}m`;
+        }
+
+        // Formatea una fecha ISO a dd/mm/yyyy hh:mm
+        function formatearFecha(valor) {
+            var d = new Date(valor);
+            if (isNaN(d)) return valor;
+            var dd = String(d.getDate()).padStart(2, '0');
+            var mm = String(d.getMonth() + 1).padStart(2, '0');
+            var yyyy = d.getFullYear();
+            var hh = String(d.getHours()).padStart(2, '0');
+            var mi = String(d.getMinutes()).padStart(2, '0');
+            return `${dd}/${mm}/${yyyy} ${hh}:${mi}`;
+        }
+
+    </script>
+}

@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SarisCC</title>
+
+    <link rel="shortcut icon" href="~/images/favicon.ico">
+    <link href="~/plugins/morris/morris.css" rel="stylesheet" />
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/metismenu.min.css" rel="stylesheet" />
+    <link href="~/css/icons.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" />
+
+    <link href="~/plugins/datatables/datatables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" />
+    <link href="~/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" />
+
+    <link href="~/css/notificaciones/toastr/toastr.css" rel="stylesheet" />
+    <link href="~/css/notificaciones/sweetalert2/sweetalert2.bundle.css" rel="stylesheet" />
+
+    <link href="~/css/formplugins/select2/select2.bundle.css" rel="stylesheet" />
+    <link href="~/css/estilospersonalizados.css" rel="stylesheet" />
+
+    <link href="~/css/dropzone/dropzone.css" rel="stylesheet" />
+
+    <style>
+
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!--inicio de Partial Encabezado-->
+        @await Html.PartialAsync("_PartialEncabezado.cshtml")
+        <!--Final de Partial Encabezado-->
+        <!--inicio de Partial Menu-->
+        @await Html.PartialAsync("_PartialMenu.cshtml")
+        <!--Final de Partial Menu-->
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+                    @* <div class="container-fluid"> *@
+                    @RenderBody()
+                    @* </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_PartialModal.cshtml")
+
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - SarisCC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/metismenu.min.js"></script>
+    <script src="~/js/jquery.slimscroll.js"></script>
+    <script src="~/js/waves.min.js"></script>
+    <script src="~/plugins/jquery-sparkline/jquery.sparkline.min.js"></script>
+    <script src="~/plugins/peity/jquery.peity.min.js"></script>
+    <script src="~/plugins/morris/morris.min.js"></script>
+    <script src="~/plugins/raphael/raphael-min.js"></script>
+    @* dashboard.js (script de demo de la plantilla con Morris) se removio
+       porque buscaba contenedores que ya no existen y tiraba
+       "Graph container element not found" en consola.
+       El dashboard real se arma en Views/Home/Index.cshtml con Chart.js. *@
+    <script src="~/js/app.js"></script>
+
+    <!--Datatable-->
+    <!-- Required datatable js -->
+    <script src="~/plugins/datatables/jquery.datatables.min.js"></script>
+    <script src="~/plugins/datatables/datatables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="~/plugins/datatables/datatables.buttons.min.js"></script>
+    <script src="~/plugins/datatables/buttons.bootstrap4.min.js"></script>
+    <script src="~/plugins/datatables/jszip.min.js"></script>
+    <script src="~/plugins/datatables/pdfmake.min.js"></script>
+    <script src="~/plugins/datatables/vfs_fonts.js"></script>
+    <script src="~/plugins/datatables/buttons.html5.min.js"></script>
+    <script src="~/plugins/datatables/buttons.print.min.js"></script>
+    <script src="~/plugins/datatables/buttons.colvis.min.js"></script>
+    <!-- Responsive examples -->
+    <script src="~/plugins/datatables/datatables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="~/pages/datatables.init.js"></script>
+    <script src="~/js/funcionesmodales.js"></script>
+
+
+    <script src="~/js/notificaciones/toastr/toastr.js"></script>
+    <script src="~/js/notificaciones/sweetalert2/sweetalert2.bundle.js"></script>
+
+    <script src="~/js/formplugins/select2/select2.bundle.js"></script>
+
+
+    <script src="~/js/dropzone/dropzone.js"></script>
+
+    <script>
+        function marcarError(idCampo) {
+            $(`#${idCampo}`).addClass("border-danger");
+        }
+        function eliminarError(idCampo){
+            $(`#${idCampo}`).removeClass("border-danger");
+        }
+        function IsNullOrEmptyOr0(valor){
+            if (typeof valor == "string") {
+                valor = valor.trim();
+            }
+
+            if (valor == "" || valor == null || valor == 0 || valor == "0") {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        function cargarSelectDinamico(url, inputCampo, selectDestino, nombreParametro, modalId = null,idseleccionado = 0) {
+            var valorParametro = $(`#${inputCampo}`).val();
+
+            if (!valorParametro || valorParametro === "0") {
+                toastr.warning("Seleccione una opción válida antes de continuar.", "Advertencia");
+                return;
+            }
+
+            $.ajax({
+                url: url,
+                type: "GET",
+                data: { [nombreParametro]: valorParametro },
+                success: function (respuesta) {
+                    var selectDestinoElemento = $(`#${selectDestino}`);
+
+                    // Destruir Select2 antes de actualizar el select
+                    if ($.fn.select2 && selectDestinoElemento.hasClass("select2-hidden-accessible")) {
+                        selectDestinoElemento.select2('destroy');
+                    }
+
+                    selectDestinoElemento.empty().append($('<option>', {
+                        value: 0,
+                        text: 'Seleccione una opción'
+                    }));
+
+                    if (respuesta.length > 0) {
+                        $.each(respuesta, function(index, item) {
+                            selectDestinoElemento.append($('<option>', {
+                                value: item.value,
+                                text: item.text
+                            }));
+                        });
+                    } else {
+                        toastr.info("No se encontraron opciones disponibles.", "Información");
+                    }
+
+                    // Re-inicializar Select2 después de actualizar las opciones
+                    if (modalId !== null) {
+                        selectDestinoElemento.select2({ dropdownParent: $(`#${modalId}`) }).val(idseleccionado).trigger("change");
+                    } else {
+                        selectDestinoElemento.select2().val(idseleccionado).trigger("change");
+                    }
+                },
+                error: function (error) {
+                    console.error("Error en la petición AJAX:", error);
+                    toastr.error("Ocurrió un error al obtener los datos.", "Error");
+                }
+            });
+        }
+
+        function padWithZeros(number, length) {
+            return number.toString().padStart(length, '0');
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,72 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidentePlataformasModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDPlataforma > 0) ? "Actualizar" : "Guardar")) Plataforma</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDPlataforma)
+
+    <div class="form-group">
+        <label>Nombre Plataforma</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombrePlataforma, new { htmlAttributes = new { @class = "form-control", @id = "fcNombrePlataforma" } })
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Descripcion</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcion, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcion" } })
+        </div>
+    </div>
+
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarPlataforma()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarPlataforma(){
+        var ok = true;
+        var fcNombrePlataforma = $(`#fcNombrePlataforma`).val();
+        if (IsNullOrEmptyOr0(fcNombrePlataforma)){marcarError("fcNombrePlataforma"); ok = false}else{eliminarError("fcNombrePlataforma")}
+        if (!ok) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarPlataforma(){
+        var Plataforma = {
+            'fiIDPlataforma': $(`#fiIDPlataforma`).val(),
+            'fcNombrePlataforma': $(`#fcNombrePlataforma`).val(),
+            'fcDescripcion': $(`#fcDescripcion`).val()
+        };
+        if(!ValidarPlataforma()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "IncidentePlataformas")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Plataforma),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaPlataformas').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                CerrarModal();
+            }
+        });
+    }
+</script>

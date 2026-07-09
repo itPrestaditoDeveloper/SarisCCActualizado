@@ -1,0 +1,64 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteEstadosModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDEstado > 0) ? "Actualizar" : "Guardar")) Estado</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDEstado)
+
+    <div class="form-group">
+        <label>Nombre Estado</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreEstado, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreEstado" } })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarEstado()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarEstado(){
+        var ok = true;
+        var fcNombreEstado = $(`#fcNombreEstado`).val();
+        if (IsNullOrEmptyOr0(fcNombreEstado)){marcarError("fcNombreEstado"); ok = false}else{eliminarError("fcNombreEstado")}
+        if (!ok) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarEstado(){
+        var Estado = {
+            'fiIDEstado': $(`#fiIDEstado`).val(),
+            'fcNombreEstado': $(`#fcNombreEstado`).val(),
+            //'fbActivo': $(`#fbActivo`).is(':checked')
+        };
+        if(!ValidarEstado()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "IncidenteEstados")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Estado),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaEstados').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                //CerrarModal();
+            }
+        });
+    }
+</script>

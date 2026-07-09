@@ -1,0 +1,161 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Seguridad
+@model RolViewModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((Model?.fcIdRol ?? string.Empty) != string.Empty) ? "Actualizar" : "Guardar") Rol</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fcIdRol, new { id = "fcIdRol" })
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>Nombre del Rol</label>
+                <div class="input-group mar-btm">
+                    @Html.EditorFor(m => m.fcNombreRol, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreRol", maxlength = "150", placeholder = "Nombre del rol (ej. Admin, Soporte)" } })
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: permisos -->
+        <div class="col-md-12">
+            <label class="mb-2">Permisos</label>
+            <div class="border p-3 rounded bg-light">
+                
+
+                    <table id="tablaPermisos" class="table table-bordered table-striped w-100" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"></th>
+                                <th>Apartado</th>
+                                <th>Accion</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody >
+                            @foreach (var item in ViewBag.ListadoPermisos)
+                            {
+                                @* bool fbseleccionado = Model.flPermisos.Any(a => a.fiIDPermiso == item.fiIDPermiso); *@
+                                <tr>
+                                    <td>
+                                    <input  type="checkbox"
+                                            class="chkRoles"
+                                            name="permisos" 
+                                            value="@item.fiIDPermiso"
+                                            @(item.fbChequeado ? "checked" : "") />
+                                        
+                                    </td>
+                                    <td>@item.fcTipo</td>
+                                    <td>@item.fcValor</td>
+                                    <td>@item.fcDescripcion</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    @* @foreach (var item in ViewBag.ListadoPermisos)
+                    {
+                        bool fbseleccionado = Model.flPermisos.Any(a => a.fiIDPermiso == item.fiIDPermiso);
+                        <div class="col-6">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="customSwitch-@item.fiIDPermiso" name="permisos" value="@item.fiIDPermiso" @(fbseleccionado ? "checked" : "")>
+                                <label class="custom-control-label" for="customSwitch-@item.fiIDPermiso">@item.fcTipo - @item.fcValor</label>
+                            </div>
+                        </div>
+                    } *@
+                    <!-- Agrega más checkboxes según tus permisos -->
+                
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarRol()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    var permisosSeleccionados = new Set();
+    function ValidarRol(){
+        var ok = true;
+        var nombre = $('#fcNombreRol').val();
+        if(IsNullOrEmptyOr0(nombre)){ marcarError('fcNombreRol'); ok = false; } else { eliminarError('fcNombreRol'); }
+
+        if(!ok){ toastr.warning("El nombre del rol es obligatorio.", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarRol(){
+        if(!ValidarRol()) return;
+
+        tablaRolesPermisos.$(".chkRoles:checked", { "page": "all" }).each(function(){
+            var fiid = $(this).val();
+            permisosSeleccionados.add(fiid);
+        });
+
+
+        const data = {
+            fcIdRol: $('#fcIdRol').val() || '',
+            fcNombreRol: $('#fcNombreRol').val(),
+            fliIdPermisos: Array.from(permisosSeleccionados)//[]
+        };
+
+        // $("input[name='permisos']:checked").each(function () {
+        //     data.fliIdPermisos.push(parseInt($(this).val()));
+        // });
+
+        console.log(data);
+
+        
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Roles")",
+            type: "POST",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8",
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaRoles').DataTable().ajax.reload(null, false);
+                }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+
+    }
+
+    var tablaRolesPermisos = $(`#tablaPermisos`).DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+        // drawCallback: function () {
+        //     // Al redibujar (cambiar de página o buscar), marcar los checks guardados
+        //     $('#tablaPermisos input[name="permisos"]').each(function () {
+        //         const fiidPermiso = parseInt($(this).val());
+        //         $(this).prop('checked', permisosSeleccionados.has(fiidPermiso));
+        //     });
+        // }
+    });
+
+
+    // $(document).on('change', 'input[name="permisos"]', function () {
+    //     const fiidPermiso = parseInt($(this).val());
+    //     if ($(this).is(':checked')) {
+    //         permisosSeleccionados.add(fiidPermiso);
+    //     } else {
+    //         permisosSeleccionados.delete(fiidPermiso);
+    //     }
+    // });
+
+
+
+</script>

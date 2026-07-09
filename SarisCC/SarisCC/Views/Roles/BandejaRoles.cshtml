@@ -1,0 +1,221 @@
+﻿@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Roles</h4>
+            <button class="btn btn-primary" id="btnNuevo" onclick="EdInsertarRol()">Nuevo Rol</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+                    <table id="tablaRoles" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Nombre</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tablaRoles = $('#tablaRoles').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            autoWidth: true,
+            responsive: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Último" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros.",
+                "infoEmpty": "No hay registros para mostrar.",
+                "search": "Buscar:"
+            },
+            order: [[1, "asc"]],
+            ajax: {
+                url: '@Url.Action("ListadoRoles", "Roles")',
+                method: "GET",
+                dataSrc: function (data) { return data; }
+            },
+            columns: [
+                {
+                    data: null, className: "text-center",
+                    render: function (data) {
+                        return `
+                            <p class="demo mb-0">
+                                <a href="javascript:void(0);" onclick="EliminarRol('${data.fcIdRol}')" class="btn btn-outline-danger btn-icon" title="Eliminar">
+                                    <i class="mdi mdi-close"></i>
+                                </a>
+                                <a href="javascript:void(0);" onclick="EdInsertarRol('${data.fcIdRol}')" class="btn btn-outline-success btn-icon" title="Editar">
+                                    <i class="mdi mdi-pencil"></i>
+                                </a>
+                            </p>`;
+                    }
+                },
+                { data: 'fcNombreRol' }
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Roles", filename: "Roles", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1] } },
+                { extend: 'csvHtml5',   text: 'CSV',   className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1] } },
+                { extend: 'copyHtml5',  text: 'Copiar',className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1] } },
+                { extend: 'print',      text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1] } }
+            ],
+        });
+
+        function EdInsertarRol(fcIdRol = '') {
+            $.ajax({
+                url: "@Url.Action("EdInsertarRolModal", "Roles")", // Acción que retorna el partial del modal
+                method: "get",
+                data: { fcid: fcIdRol },
+                success: function (resp) {
+                    //console.log(resp);
+                    ShowModalBigScroll(resp);
+                    // Si es edición, precargar datos:
+                    // if (fcIdRol) {
+                    //     $.get("@Url.Action("ObtenerRol", "Roles")", { id: fcIdRol })
+                    //     .done(function(r){
+                    //         if(r){
+                    //             $('#fcIdRol').val(r.fcIdRol);
+                    //             $('#fcNombreRol').val(r.fcNombreRol);
+                    //         }
+                    //     });
+                    // }
+                },
+                error: function (ex) {
+                    Swal.fire({ icon: "error", title: `Ocurrió un error al cargar el formulario ${ex}` });
+                }
+            });
+        }
+
+        function EliminarRol(fcid){
+            Swal.fire({
+                title: "¿Estás seguro?",
+                text: "No podrás revertir esto.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Sí, eliminar"
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: "@Url.Action("EliminarRol", "Roles")",
+                        method: "get",
+                        data: { fcId: fcid },
+                        success: function (resp) {
+                            if(resp && resp.fbSucces){
+                                Swal.fire({ title: "Eliminado", text: resp.fcMensaje || "El registro ha sido eliminado.", icon: "success" });
+                                $('#tablaRoles').DataTable().ajax.reload(null, false);
+                            } else {
+                                Swal.fire({ icon: "error", title: resp?.fcMensaje || "Error al eliminar" });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({ position: "top-end", icon: "error", title: "Ocurrió un error", showConfirmButton: false, timer: 1500 });
+                        }
+                    });
+                }
+            });
+        }
+
+        // ====== Permisos (claims) por rol ======
+        function GestionarPermisosRol(idRol, nombreRol){
+            $.ajax({
+                url: "@Url.Action("GestionPermisosRolModal", "Roles")", // Partial del modal de permisos
+                method: "get",
+                data: { fcidRol: idRol, fcnombreRol: nombreRol },
+                success: function (resp) {
+                    ShowModalBasicoNormal(resp);
+                    CargarPermisosRol(idRol);
+                },
+                error: function () {
+                    Swal.fire({ icon: "error", title: "No se pudo cargar el gestor de permisos" });
+                }
+            });
+        }
+
+        function CargarPermisosRol(idRol){
+            $.get("@Url.Action("ListarPermisos", "Roles")", { idRol: idRol })
+             .done(function(lista){
+                var tbody = $('#tablaPermisosRol tbody');
+                tbody.empty();
+                (lista || []).forEach(function(x){
+                    tbody.append(`
+                        <tr>
+                            <td>${x.fcTipo}</td>
+                            <td>${x.fcValor}</td>
+                            <td class="text-center">
+                                <a href="javascript:void(0);" class="btn btn-outline-danger btn-icon btn-sm"
+                                   title="Quitar" onclick="QuitarPermisoRol('${x.fcIdRol}','${x.fcTipo}','${x.fcValor}')">
+                                   <i class="mdi mdi-close"></i>
+                                </a>
+                            </td>
+                        </tr>`);
+                });
+             });
+        }
+
+        function AgregarPermisoRol(){
+            var idRol = $('#fcIdRol_Perm').val();
+            var tipo  = $('#fcTipoPermiso').val();
+            var valor = $('#fcValorPermiso').val();
+
+            if(IsNullOrEmptyOr0(tipo) || IsNullOrEmptyOr0(valor)){
+                toastr.warning("Tipo y Valor son obligatorios.", "Validación");
+                return;
+            }
+
+            $.ajax({
+                url: "@Url.Action("AgregarPermiso", "Roles")",
+                method: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ fcIdRol: idRol, fcTipo: tipo, fcValor: valor }),
+                success: function(resp){
+                    if(resp && resp.fbSucces){
+                        toastr.success(resp.fcMensaje || "Permiso agregado", "Éxito");
+                        $('#fcValorPermiso').val('');
+                        CargarPermisosRol(idRol);
+                    }else{
+                        toastr.error(resp?.fcMensaje || "Error al agregar permiso", "Error");
+                    }
+                },
+                error: function(){ toastr.error("Error inesperado", "Error"); }
+            });
+        }
+
+        function QuitarPermisoRol(idRol, tipo, valor){
+            $.ajax({
+                url: "@Url.Action("QuitarPermiso", "Roles")",
+                method: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ fcIdRol: idRol, fcTipo: tipo, fcValor: valor }),
+                success: function(resp){
+                    if(resp && resp.fbSucces){
+                        toastr.success(resp.fcMensaje || "Permiso quitado", "Éxito");
+                        CargarPermisosRol(idRol);
+                    }else{
+                        toastr.error(resp?.fcMensaje || "Error al quitar permiso", "Error");
+                    }
+                },
+                error: function(){ toastr.error("Error inesperado", "Error"); }
+            });
+        }
+    </script>
+}

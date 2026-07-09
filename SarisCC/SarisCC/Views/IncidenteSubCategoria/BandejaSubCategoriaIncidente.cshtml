@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Tipos de Incidente";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Sub Categoria</h4>
+            <button class="btn btn-primary" onclick="EdInsertarTipoIncidente()">Nuevo Sub Categoria</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+
+                    <table id="tablaTiposIncidente" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Categoria</th>
+
+                                <th>Activo</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tablaTiposIncidente = $('#tablaTiposIncidente').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            responsive: false,          // desactivo responsive
+            scrollX: true,              // habilito scroll horizontal
+            autoWidth: false,           // evita cálculos raros de ancho
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Último" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar."
+            },
+            order: [[1, "asc"]],
+            ajax: {
+                url: '@Url.Action("ListadoTiposIncidente", "IncidenteSubCategoria")',
+                method: "GET",
+                dataSrc: function (data) { return data; }
+            },
+            columns: [
+                {
+                    data: null,
+                    className: "text-center",
+                    render: function (data) {
+                        return `
+                            <p class="demo">
+                                <a href="javascript:void(0);" onclick="EliminarTipoIncidente(${data.fiIDTipoIncidente})" class="btn btn-outline-danger btn-icon" title='Eliminar'>
+                                    <i class="mdi mdi-close"></i>
+                                </a>
+                                <a href="javascript:void(0);" onclick="EdInsertarTipoIncidente('${data.fiIDTipoIncidente}')" class="btn btn-outline-success btn-icon" title='Editar'>
+                                    <i class="mdi mdi-pencil"></i>
+                                </a>
+                            </p>`;
+                    }
+                },
+                { data: 'fcNombreTipo' },
+                { data: 'fcDescripcion' },
+                { data: 'fcNombreCategoria' },
+                {
+                    data: 'fbActivo',
+                    render: function (v) { return v ? 'Sí' : 'No'; }
+                }
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Saris Tipos de Incidente", filename: "TiposIncidente", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1, 2, 3] } },
+                { extend: 'csvHtml5',   text: 'CSV',   className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2, 3] } },
+                { extend: 'copyHtml5',  text: 'Copiar',className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2, 3] } },
+                { extend: 'print',      text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1, 2, 3] } }
+            ],
+        });
+
+        function EdInsertarTipoIncidente(fiid = 0){
+            $.ajax({
+                url: "@Url.Action("EdInsertarSubCategoriaIncidenteModal", "IncidenteSubCategoria")",
+                method: "get",
+                data: { fiid: fiid },
+                success: function (resp) { ShowModalBasicoNormal(resp); },
+                error: function () { alert("Error"); }
+            })
+        }
+
+        function EliminarTipoIncidente(fiid){
+            Swal.fire({
+                title: "¿Estas Seguro?",
+                text: "No podrás revertir esto!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "SI"
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: "@Url.Action("EliminarTipoIncidente", "IncidenteSubCategoria")",
+                        method: "get",
+                        data: { fiid: fiid },
+                        success: function (resp) {
+                            if(resp.fbSucces){
+                                Swal.fire({ title: "Eliminado!", text: resp.fcMensaje || "El registro ha sido eliminado.", icon: "success" });
+                                $('#tablaTiposIncidente').DataTable().ajax.reload(null, false);
+                            }else{
+                                Swal.fire({ icon: "error", title: resp.fcMensaje || "Error al eliminar" });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({ position: "top-end", icon: "error", title: "Ocurrió un error", showConfirmButton: false, timer: 1500 });
+                        }
+                    })
+                }
+            });
+        }
+    </script>
+}

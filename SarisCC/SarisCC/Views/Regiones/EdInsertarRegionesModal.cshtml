@@ -1,0 +1,74 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Localizacion
+@model RegionesModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDRegion > 0) ? "Actualizar" : "Guardar")) Región</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDRegion)
+
+    <div class="form-group">
+        <label>Nombre Región</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreRegion, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreRegion" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>ID País</label>
+        <div class="input-group mar-btm">
+            @Html.DropDownListFor(model => model.fiIDPais, new SelectList(ViewBag.ListadoPaises, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+            @* @Html.EditorFor(m => m.fiIDPais, new { htmlAttributes = new { @class = "form-control", type = "number", @id = "fiIDPais" } }) *@
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarRegion()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarRegion(){
+        var fbcrearvalidacion = true;
+        var fcNombreRegion = $(`#fcNombreRegion`).val();
+        var fiIDPais = $(`#fiIDPais`).val();
+        if (IsNullOrEmptyOr0(fcNombreRegion)){marcarError("fcNombreRegion"); fbcrearvalidacion = false}else{eliminarError("fcNombreRegion")}
+        if (IsNullOrEmptyOr0(fiIDPais)){marcarError("fiIDPais"); fbcrearvalidacion = false}else{eliminarError("fiIDPais")}
+        if (!fbcrearvalidacion) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarRegion(){
+        var Region = {
+            'fiIDRegion': $(`#fiIDRegion`).val(),
+            'fcNombreRegion': $(`#fcNombreRegion`).val(),
+            'fiIDPais': parseInt($(`#fiIDPais`).val() || 0),
+            //'fbActivo': $(`#fbActivo`).is(':checked')
+        };
+        if(!ValidarRegion()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Regiones")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Region),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaRegiones').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

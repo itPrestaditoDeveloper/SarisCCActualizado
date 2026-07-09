@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Plataformas";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Plataformas</h4>
+            <button class="btn btn-primary" id="btnNuevo" onclick="EdInsertarPlataforma()">Nueva Plataforma</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+                    <table id="tablaPlataformas" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Nombre</th>
+                                <th>Descripcion</th>
+                                <th>Activo</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tablaPlataformas = $('#tablaPlataformas').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            autoWidth: true,
+            responsive: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Ultimo" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            order: [[1, "asc"]],
+            ajax: {
+                url: '@Url.Action("ListadoPlataformas", "IncidentePlataformas")',
+                method: "GET",
+                dataSrc: function (data) { return data; }
+            },
+            columns: [
+                {
+                    data: null,
+                    className: "text-center",
+                    render: function (data) {
+                        return `
+                            <p class="demo">
+                                <a href="javascript:void(0);" onclick="EliminarPlataforma(${data.fiIDPlataforma})" class="btn btn-outline-danger btn-icon" title='Eliminar'>
+                                    <i class="mdi mdi-close"></i>
+                                </a>
+                                <a href="javascript:void(0);" onclick="EdInsertarPlataforma('${data.fiIDPlataforma}')" class="btn btn-outline-success btn-icon" title='Editar'>
+                                    <i class="mdi mdi-pencil"></i>
+                                </a>
+                            </p>`;
+                    }
+                },
+                { data: 'fcNombrePlataforma' },
+                { data: 'fcDescripcion' },
+                {
+                    data: 'fbActivo',
+                    render: function (v) { return v ? 'Sí' : 'No'; }
+                }
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Saris Plataformas", filename: "Plataformas", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'csvHtml5',   text: 'CSV',   className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'copyHtml5',  text: 'Copiar',className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2] } },
+                { extend: 'print',      text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1, 2] } }
+            ],
+        });
+
+        function EdInsertarPlataforma(fiIDPlataforma = 0){
+            $.ajax({
+                url: "@Url.Action("EdInsertarIncidentePlataformaModal", "IncidentePlataformas")",
+                method: "get",
+                data:{fiid:fiIDPlataforma},
+                success: function (resp) { ShowModalBasicoNormal(resp); },
+                error: function () { alert("Error"); }
+            })
+        }
+
+        function EliminarPlataforma(fiIDPlataforma){
+            Swal.fire({
+                title: "¿Estas Seguro?",
+                text: "No podrás revertir esto!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "SI"
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: "@Url.Action("EliminarPlataforma", "IncidentePlataformas")",
+                        method: "get",
+                        data:{fiid:fiIDPlataforma},
+                        success: function (resp) {
+                            if(resp.fbSucces){
+                                Swal.fire({ title: "Eliminado!", text: resp.fcMensaje || "El registro ha sido eliminado.", icon: "success" });
+                                $('#tablaPlataformas').DataTable().ajax.reload(null, false);
+                            }else{
+                                Swal.fire({ icon: "error", title: resp.fcMensaje || "Error al eliminar" });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({ position: "top-end", icon: "error", title: "Ocurrió un error", showConfirmButton: false, timer: 1500 });
+                        }
+                    })
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,77 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Localizacion
+@model PaisesModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDPais > 0) ? "Actualizar" : "Guardar")) Pais</h2>
+
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+
+    <div class="form-group">
+        <label>Nombre Pais</label>
+        <div class="input-group mar-btm">
+            @Html.HiddenFor(model => model.fiIDPais)            
+            @Html.EditorFor(model => model.fcNombrePais, new { htmlAttributes = new { @class = "form-control" } })
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarPais()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+
+</div>
+<script>
+
+    function ValidarPais(){
+        var creareavalidacion = true;
+        //var fiIDPais = $(`#fiIDPais`).val();
+        var fcNombrePais = $(`#fcNombrePais`).val();
+
+        if (IsNullOrEmptyOr0(fcNombrePais)){marcarError("fcNombrePais"); creareavalidacion = false}else{eliminarError("fcNombrePais")}
+        if (!creareavalidacion) {
+            toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación");
+            return false;
+        }
+        return true;
+    }
+
+    function GuardarPais(){
+        var Pais = {
+            'fiIDPais': $(`#fiIDPais`).val(),
+            'fcNombrePais': $(`#fcNombrePais`).val(),
+        }
+        console.log(Pais);
+        if(!ValidarPais()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Paises")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Pais),
+            success: function (response) {
+                console.log("response", response);
+                //console.log(response.code);
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje, 'Exito');
+                    CerrarModal();
+                 }else{
+                       toastr.error(response.fcMensaje, 'Error');
+                 }
+            },
+            error: function (datae) {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                CerrarModal();
+                //AlertaErrorGeneral(`al querer guardar el inmueble ${datae}`)
+            }
+        });
+
+
+    }
+</script>

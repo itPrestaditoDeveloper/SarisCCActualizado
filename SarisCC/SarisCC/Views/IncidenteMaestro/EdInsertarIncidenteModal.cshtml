@@ -1,0 +1,753 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteMaestroModel
+
+@{
+    Layout = null;
+}
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model?.fiIDIncidente ?? 0) > 0) ? "Actualizar" : "Guardar") Incidente</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+    @Html.HiddenFor(m => m.fiIDIncidente, new { id = "fiIDIncidente" })
+    @{
+        var fcsuf = Guid.NewGuid().ToString("N").Substring(0, 6);
+        var fbesEdicion = (Model.fiIDIncidente != 0);
+    }
+</div>
+
+@if (fbesEdicion)
+{
+    <div class="col-sm-12">
+        <div class="form-group">
+            <ul class="nav nav-tabs nav-tabs-custom nav-justified" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showScreen(1)" data-toggle="tab" href="#tab-info-@fcsuf" role="tab">Informacion Incidente</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" onclick="showScreen(2)" href="#tab-pass-@fcsuf" role="tab">Servicios Afectados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" onclick="showScreen(3)" href="#tab-roles-@fcsuf" role="tab">Configuracion Infraestructura (CIS)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" onclick="showScreen(4)" href="#tab-roles-@fcsuf" role="tab">Documentos</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+
+
+<div class="modal-body" id="screen1">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="row">
+
+
+                <!-- ================= TITULO ================= -->
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Titulo</label>
+                        @Html.EditorFor(m => m.fcTituloIncidente, new { htmlAttributes = new { @class = "form-control", @id = "fcTituloIncidente", placeholder = "Titulo Incidente" } })
+                    </div>
+                </div>
+
+                <!-- ================= DESCRIPCION ================= -->
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Descripcion</label>
+                        @Html.EditorFor(m => m.fcDescripcionIncidente, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcionIncidente", placeholder = "Descripcion" } })
+                    </div>
+                </div>
+
+                <!-- ================= CATEGORIA ================= -->
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Categoria</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDCategoria" name="fiIDCategoria" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaCategorias)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDCategoria, new SelectList(ViewBag.ListaCategorias, "Value", "Text"), null, new { @class = "form-control input-lg select2", @style = "width:100%;" })
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= Sub Categoria ================= -->
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Tipo Sub Categoria</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDTipoIncidente" class="form-select form-control select2">
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDTipoIncidente, new SelectList(ViewBag.ListaCategorias, "Value", "Text"), null, new { @class = "form-control input-lg select2", @style = "width:100%;" })
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= URGENCIA ================= -->
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Urgencia</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDUrgencia" name="fiIDUrgencia" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaUrgencia)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+
+                            @Html.DropDownListFor(model => model.fiIDUrgencia, new SelectList(ViewBag.ListaUrgencia, "Value", "Text"), null, new { @class = "form-control input-lg select2", @style = "width:100%;" })
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= IMPACTO ================= -->
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Impacto</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDImpacto" name="fiIDImpacto" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaImpacto)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDImpacto, new SelectList(ViewBag.ListaImpacto, "Value", "Text"), null, new { @class = "form-control input-lg select2", @style = "width:100%;" })
+
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= PRIORIDAD ================= -->
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Prioridad</label>
+                        @Html.DropDownListFor(model => model.fiIDPrioridad, new SelectList(ViewBag.ListaPrioridad, "Value", "Text"), null, new { @class = "form-control input-lg", @style = "width:100%; pointer-events: none;background-color: #f5f5f5;" })
+
+                    </div>
+                </div>
+
+                <!-- ================= INCIDENTE PADRE ================= -->
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Incidente Padre?</label>
+                        @if (!fbesEdicion || Model.fiIDIncidentePadre == 0)
+                        {
+                            <select id="fiIDIncidentePadre" name="fiIDIncidentePadre" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaIncidentes)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDIncidentePadre, new SelectList(ViewBag.ListaIncidentes, "Value", "Text"), null, new { @class = "form-control input-lg", @style = "width:100%;" })
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= ALARMA DETECCION ================= -->
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Alarma Deteccion</label>
+                        @if (!fbesEdicion)
+                        {
+                            @Html.TextBoxFor(m => m.fdFechaAlarmaDeteccion, new { @class = "form-control", @id = "fdFechaAlarmaDeteccion", @type = "datetime-local" })
+                        }else{
+
+                            @Html.TextBox("fdFechaAlarmaDeteccion", Model.fdFechaAlarmaDeteccion.ToString("yyyy-MM-ddTHH:mm"), new { @class = "form-control", @type = "datetime-local" })
+                        }
+
+                    </div>
+                </div>
+
+                <!-- ================= PLATAFORMA ================= -->
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Plataforma</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDPlataforma" name="fiIDPlataforma" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaPlataforma)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDPlataforma, new SelectList(ViewBag.ListaPlataforma, "Value", "Text"), null, new { @class = "form-control input-lg select2", @style = "width:100%;" })
+                        }
+                        
+                    </div>
+                </div>
+
+                @if (!fbesEdicion)
+                {
+                    <!-- ================= SERVICIOS AFECTADOS ================= -->
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Servicios Afectados</label>
+                            <button type="button" onclick="AgregarServicios()" class="form-control btn btn-success">Agregar Servicios</button>
+                            <div class="text-center mt-2">
+                                <span id="badgeServicios" class="badge badge-info d-none">0 seleccionados</span>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="fjServiciosAfectados" name="fjServiciosAfectados" value="[]">
+                        <!-- Nota: El modal que abre esta en _PartialModal por si se quiere hacer un cambio Edgardito 24/09/25 -->
+                    </div>
+
+                    <!-- ================= CONFIGURACION INFRAESTRUCTURA ================= -->
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Ci</label>
+                            <button type="button" onclick="AgregarCI()" class="form-control btn btn-success">Agregar CI</button>
+                            <div class="text-center mt-2">
+                                <span id="badgeCIs" class="badge badge-info d-none">0 seleccionados</span>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="fjConfiguracionInfr" name="fjConfiguracionInfr" value="[]">
+                        <!-- Nota: El modal que abre esta en _PartialModal por si se quiere hacer un cambio Edgardito 24/09/25 -->
+                    </div>
+                }
+
+
+                <!-- ================= COMENTARIO ================= -->
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="col-form-label">Comentario</label>
+                        @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+                    </div>
+                </div>
+
+                <!-- ================= Subir Documentos ================= -->
+                @if (!fbesEdicion)
+                {
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label class="control-label">DOCUMENTO (Suba imagenes,Word,Excel,Pdf para este ticket) </label>
+
+                                        <form id="Imagen-dropzone" action="@Url.Action("FormFileResponse","Base")" method="post" enctype="multipart/form-data" class="dropzone needsclick">
+                                            <div  class="dz-message needsclick">
+
+                                                <div class="dz-icon">
+                                                    <i class="fal fa-cloud-upload text-muted mb-3"></i>
+                                                </div>
+                                                <div>
+                                                    <span class="dz-text">Arrastre Imagen</span>
+                                                    <p class="text-sm text-muted">O Click para elegirla manualmente</p>
+                                                </div>
+                                            </div>
+                                        </form>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="EdinsertarIncidente()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+
+@if (fbesEdicion)
+{
+
+    <div class="modal-body" id="screen2" style="display: none">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <button type="button" onclick="AgregarServicios()" class="form-control btn btn-success">Agregar Servicios</button>
+                            <div class="text-center mt-2">
+                                <span id="badgeServicios" class="badge badge-info d-none">0 seleccionados</span>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="fjServiciosAfectados" name="fjServiciosAfectados" value="[]">
+                        <!-- Nota: El modal que abre esta en _PartialModal por si se quiere hacer un cambio Edgardito 24/09/25 -->
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+
+                            <table id="tablaServiciosAfectados" class="table table-bordered table-striped w-100">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;"></th>
+                                        <th>Servicio</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (var item in Model.flServiciosAfectados)
+                                    {
+                                        <tr>
+                                            <td>
+
+                                            </td>
+                                            <td>@item.fcNombreServicio</td>
+                                            <td>@item.fcDescripcion</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="col-form-label">Comentario</label>
+                            @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" onclick="EdicionesEspecificas(1)" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+        </div>
+    </div>
+
+    <div class="modal-body" id="screen3" style="display: none">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <button type="button" onclick="AgregarCI()" class="form-control btn btn-success">Agregar CI</button>
+                            <div class="text-center mt-2">
+                                <span id="badgeCIs" class="badge badge-info d-none">0 seleccionados</span>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="fjConfiguracionInfr" name="fjConfiguracionInfr" value="[]">
+                        <!-- Nota: El modal que abre esta en _PartialModal por si se quiere hacer un cambio Edgardito 24/09/25 -->
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <table id="tablasCis" class="table table-bordered table-striped w-100">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;"></th>
+                                        <th>Configuracion de Infraestructura</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.flConfiguracionInfraEstructura)
+                                    {
+                                        <tr>
+                                            <td></td>
+                                            <td>@item.fcConfiguracion</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="col-form-label">Comentario</label>
+                            @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" onclick="EdicionesEspecificas(2)" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+        </div>
+    </div>
+
+    <div class="modal-body" id="screen4" style="display: none">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+
+
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label class="control-label">DOCUMENTO (Suba imagenes,Word,Excel,Pdf para este ticket) </label>
+
+                                        <form id="Imagen-dropzone" action="@Url.Action("FormFileResponse","Base")" method="post" enctype="multipart/form-data" class="dropzone needsclick">
+                                            <div class="dz-message needsclick">
+
+                                                <div class="dz-icon">
+                                                    <i class="fal fa-cloud-upload text-muted mb-3"></i>
+                                                </div>
+                                                <div>
+                                                    <span class="dz-text">Arrastre Imagen</span>
+                                                    <p class="text-sm text-muted">O Click para elegirla manualmente</p>
+                                                </div>
+                                            </div>
+                                        </form>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <table id="tablaAdjuntos" class="table table-bordered table-striped w-100">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;"></th>
+                                        <th>Nombre</th>
+                                        <th>Tipo</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.flArchivosAdjuntos)
+                                    {
+                                        <tr>
+                                            <td></td>
+                                            <td>@item.fcNombreArchivo</td>
+                                            <td>@item.fcTipoArchivo</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="col-form-label">Comentario</label>
+                            @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" onclick="EdicionesEspecificas(3)" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+        </div>
+    </div>
+
+}
+
+
+<script>
+
+    var fbEdicion = @(fbesEdicion.ToString().ToLower());
+    
+    function showScreen(screenNumber) {
+         document.getElementById('screen1').style.display = 'none';
+         document.getElementById('screen2').style.display = 'none';
+         document.getElementById('screen3').style.display = 'none';
+         document.getElementById('screen4').style.display = 'none';
+         document.getElementById('screen' + screenNumber).style.display = 'block';
+    }
+
+    $('.select2').select2({ dropdownParent: $("#MyModalBig") });
+
+    // Cambio en Categoría -> cargar Sub Categorías
+    $("#fiIDCategoria").on("change", function () {
+        CambiarListadoTipoIncidente();
+    });
+
+    // Función para cargar subcategorías por categoría
+    function CambiarListadoTipoIncidente(piIdTipo = 0) {
+        cargarSelectDinamico(
+            "@Url.Action("SelectSubCategoria", "LlenarCampos")", // acción en tu controlador
+            "fiIDCategoria",  // input origen
+            "fiIDTipoIncidente", // select destino
+            "fiIDCategoria", // parámetro que espera el backend
+            null, // no necesitamos modal padre aquí
+            piIdTipo
+        );
+    }
+
+    // Mapa de reglas: Urgencia + Impacto => Prioridad
+    var reglasPrioridad = {
+        "Alto-Bajo": "Medio",
+        "Alto-Medio": "Alto",
+        "Alto-Alto": "Critico",
+        "Medio-Bajo": "Medio",
+        "Medio-Medio": "Medio",
+        "Medio-Alto": "Alto",
+        "Bajo-Bajo": "Bajo",
+        "Bajo-Medio": "Medio",
+        "Bajo-Alto": "Medio"
+    };
+
+    // Detectar cambios en urgencia o impacto
+    $("#fiIDUrgencia, #fiIDImpacto").on("change", function () {
+        var fcurgencia = $("#fiIDUrgencia option:selected").text();
+        var fcimpacto = $("#fiIDImpacto option:selected").text();
+        var clave = fcurgencia + "-" + fcimpacto;
+
+        var fcprioridad = reglasPrioridad[clave] || "N/A";
+
+        // Asignar al select de prioridad
+        // Selecciona el option cuyo texto coincide
+        console.log(`Entro en este apartado `);
+        $("#fiIDPrioridad option").filter(function () {
+            return $(this).text() === fcprioridad;
+        }).prop("selected", true).trigger("change");
+       
+    });
+
+
+    function ValidarIncidente(){
+        let fbesValido = true;
+        const CamposIncidente = [
+            "fcTituloIncidente",
+            "fcDescripcionIncidente",
+            "fiIDCategoria",
+            "fiIDTipoIncidente",
+            "fiIDUrgencia",
+            "fiIDImpacto",
+            "fiIDPrioridad",
+            //"fiIDIncidentePadre",
+            "fdFechaAlarmaDeteccion",
+            "fiIDPlataforma",
+            "fcComentario"
+        ];
+
+        CamposIncidente.forEach(fcitem => {
+            if (IsNullOrEmptyOr0($(`#${fcitem}`).val())) {
+                marcarError(fcitem);
+                fbesValido = false;
+            } else {
+                eliminarError(fcitem);
+            }
+        });
+        console.log(fbesValido);
+        if (!fbesValido) {
+            toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación");
+            return false;
+        }
+        return fbesValido;
+    }
+
+    function EdinsertarIncidente(){
+        if(!ValidarIncidente()) return;
+
+        var formData = new FormData();
+
+        formData.append("fiIDIncidente", $(`#fiIDIncidente`).val());
+        formData.append("fcTituloIncidente", $(`#fcTituloIncidente`).val());
+        formData.append("fcDescripcionIncidente", $(`#fcDescripcionIncidente`).val());
+        formData.append("fiIDCategoria", $(`#fiIDCategoria`).val());
+        formData.append("fiIDTipoIncidente", $(`#fiIDTipoIncidente`).val());
+        formData.append("fiIDUrgencia", $(`#fiIDUrgencia`).val());
+        formData.append("fiIDImpacto", $(`#fiIDImpacto`).val());
+        formData.append("fiIDPrioridad", $(`#fiIDPrioridad`).val());
+        formData.append("fiIDIncidentePadre", $(`#fiIDIncidentePadre`).val());
+        formData.append("fdFechaAlarmaDeteccion", $(`#fdFechaAlarmaDeteccion`).val());
+        formData.append("fiIDPlataforma", $(`#fiIDPlataforma`).val());
+        formData.append("fcComentario", $(`#fcComentario`).val());
+        
+        if (!fbEdicion){
+            formData.append("fjServiciosAfectados", JSON.stringify(ServiciosseleccionadosDatos));
+            formData.append("fjConfiguracionInfr", JSON.stringify(ConfiguracionInfrSeleccionadosDatos));
+
+            myDropzone.getAcceptedFiles().forEach(function (file, index) {
+                formData.append("Archivos", file); // Enviar todos los archivos como una colección
+            });
+        }
+
+        
+        
+        $.ajax({
+            url: "@Url.Action("EdinsertarIncidente", "IncidenteMaestro")",
+            type: "POST",
+            data: formData,//JSON.stringify(ticket),
+            contentType: false, // Necesario para enviar FormData
+            processData: false, // Evita el procesamiento de datos
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaIncidencias').DataTable().ajax.reload(null, false);
+                }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function (datae) {
+                console.log(datae);
+                toastr.error(datae.message, 'Edicion');
+                CerrarModal();
+            }
+        });
+
+
+    }
+
+    // Arreglos globales
+    var ServiciosseleccionadosIds = [];
+    var ServiciosseleccionadosDatos = [];
+
+    var ConfiguracionInfrSeleccionadosIDs = [];
+    var ConfiguracionInfrSeleccionadosDatos = [];
+
+    function AgregarServicios() {
+      
+        $.ajax({
+            url: "@Url.Action("_ModalServiciosAfectados", "IncidenteMaestro")",
+            method: "get",
+            data:{ seleccionados:ServiciosseleccionadosIds },
+            traditional: true, // importante para que mvc reciba listas
+            success: function (resp) { 
+                $('#modalServicios .modal-content').html(resp);
+                $('#modalServicios').modal('show');
+            
+            },
+            error: function (datae) { alert("Error"); }
+        })
+
+    }
+
+    function AgregarCI(){
+        $.ajax({
+            url: "@Url.Action("_ModalConfiguraciondeInfraestructuraCI", "IncidenteMaestro")",
+            method: "get",
+            // data:{  },
+            traditional: true, // importante para que mvc reciba listas
+            success: function (resp) {
+                $('#modalServicios .modal-content').html(resp);
+                $('#modalServicios').modal('show');
+
+            },
+            error: function (datae) { alert("Error"); }
+        })
+    }
+
+    function EdicionesEspecificas(fiIdEdicion){
+
+        var formData = new FormData();
+
+        formData.append("fiIDIncidente", $(`#fiIDIncidente`).val());
+        formData.append("fiEditar", fiIdEdicion);
+        formData.append("fcComentario", $(`#fcComentario`).val());
+        formData.append("fjServiciosAfectados", JSON.stringify(ServiciosseleccionadosDatos));
+        formData.append("fjConfiguracionInfr", JSON.stringify(ConfiguracionInfrSeleccionadosDatos));
+        myDropzone.getAcceptedFiles().forEach(function (file, index) {
+            formData.append("Archivos", file); // Enviar todos los archivos como una colección
+        });
+
+        $.ajax({
+            url: "@Url.Action("EdicionesEspecificas", "IncidenteMaestro")",
+            type: "POST",
+            data: formData,//JSON.stringify(ticket),
+            contentType: false, // Necesario para enviar FormData
+            processData: false, // Evita el procesamiento de datos
+            traditional: true, // importante para que mvc reciba listas
+            success: function (datas) {
+                toastr.success(datas.fcMensaje || 'Operación exitosa', 'Éxito');
+                CerrarModal();
+                $('#tablaIncidencias').DataTable().ajax.reload(null, false);
+            },
+            error: function (datae) { 
+                toastr.error(datae?.fcMensaje || 'Error al Editar', 'Error');
+            }
+        })
+    }
+
+
+    // Dropzone.autoDiscover = false;
+    var myDropzone = new Dropzone("#Imagen-dropzone", {
+        autoProcessQueue: false,
+        uploadMultiple: true,
+        parallelUploads: 10,
+        maxFiles: 10, // Límite opcional
+        acceptedFiles: null,//esto significa que acepta cualquier archivo  "image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.rar,.zip,.7z",
+        addRemoveLinks: true,
+        dictMaxFilesExceeded: "Límite máximo de archivos alcanzado",
+        dictInvalidFileType: "Tipo de archivo no válido",
+    });
+
+    //Datatables 
+    var tablaServiciosEdicion = $('#tablaServiciosAfectados').DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+
+    });
+
+    var tablaConfiguracionesCis = $('#tablasCis').DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+
+    });
+    var tablaDocumentos = $('#tablaAdjuntos').DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+
+    });
+
+</script>
+
+

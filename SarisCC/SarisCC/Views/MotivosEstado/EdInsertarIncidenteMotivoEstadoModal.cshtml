@@ -1,0 +1,77 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteMotivosEstadosModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDMotivo> 0) ? "Actualizar" : "Guardar")) Motivo Estado</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDMotivo)
+
+    <div class="form-group">
+        <label>Motivo</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreMotivo, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreMotivo" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripcion</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcionMotivo, new { htmlAttributes = new { @class = "form-control",  @id = "fcDescripcionMotivo" } })
+        </div>
+    </div>
+
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarMotivoEstado()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarMotivoEstado(){
+        var ok = true;
+        var fcNombreMotivo = $(`#fcNombreMotivo`).val();
+        var fcDescripcionMotivo = $(`#fcDescripcionMotivo`).val();
+
+        if (IsNullOrEmptyOr0(fcNombreMotivo)){marcarError("fcNombreMotivo"); ok = false}else{eliminarError("fcNombreMotivo")}
+        if (IsNullOrEmptyOr0(fcDescripcionMotivo)){marcarError("fcDescripcionMotivo"); ok = false}else{eliminarError("fcDescripcionMotivo")}
+        if (!ok) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarMotivoEstado(){
+        var item = {
+            'fiIDMotivo': $(`#fiIDMotivo`).val(),
+            'fcNombreMotivo': $(`#fcNombreMotivo`).val(),
+            'fcDescripcionMotivo': $(`#fcDescripcionMotivo`).val(),
+            
+            
+        };
+        if(!ValidarMotivoEstado()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "MotivosEstado")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(item),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaMotivosEstado').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                
+            }
+        });
+    }
+</script>

@@ -1,0 +1,108 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IEnumerable<ServiciosAfectadosModel>
+
+<div class="modal-header text-white bg-primary">
+    <h5 class="modal-title">Seleccionar Servicios Afectados</h5>
+    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <table id="tablaServiciosAfectadosModal" class="table table-bordered table-striped w-100">
+        <thead>
+            <tr>
+                <th style="width: 40px;">
+                    <input type="checkbox" id="checkAllServicios" />
+                </th>
+                <th>Servicio</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <input 
+                            type="checkbox" 
+                            class="chkServicio" 
+                            name="serviciosSeleccionados" 
+                            value="@item.fiIDServicioAfectado"
+                            data-nombre="@item.fcNombreServicio"
+                            data-descripcion="@item.fcDescripcion"
+                            @(item.fbChequeado ? "checked" : "") />
+                    </td>
+                    <td>@item.fcNombreServicio</td>
+                    <td>@item.fcDescripcion</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+    <button type="button" class="btn btn-success" id="btnServiciosGuardar">Agregar seleccionados</button>
+</div>
+
+<script>
+    var tablaServiciosModal = $('#tablaServiciosAfectadosModal').DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+        pageLength: 10,
+        //scrollY: "45vh",
+        scrollCollapse: true,
+        destroy: true
+    });
+
+    $(document).off("change", "#checkAllServicios").on("change", "#checkAllServicios", function () {
+        var checked = this.checked;
+
+        // Selecciona TODOS los registros cargados en DataTables,
+        // no solo los visibles en la página actual.
+        $(tablaServiciosModal.rows().nodes())
+            .find(".chkServicio")
+            .prop("checked", checked);
+
+        $("#checkAllServicios").prop("indeterminate", false);
+    });
+
+    $(document).off("change", ".chkServicio").on("change", ".chkServicio", function () {
+        var total = $(tablaServiciosModal.rows().nodes()).find(".chkServicio").length;
+        var seleccionados = $(tablaServiciosModal.rows().nodes()).find(".chkServicio:checked").length;
+
+        $("#checkAllServicios")
+            .prop("checked", total > 0 && total === seleccionados)
+            .prop("indeterminate", seleccionados > 0 && seleccionados < total);
+    });
+
+    $("#btnServiciosGuardar").off("click").on("click", function () {
+        ServiciosseleccionadosIds = [];
+        ServiciosseleccionadosDatos = [];
+
+        $(tablaServiciosModal.rows().nodes()).find(".chkServicio:checked").each(function () {
+            var fiid = parseInt($(this).val());
+            var fcnombre = $(this).data("nombre");
+            var fcdescripcion = $(this).data("descripcion");
+
+            ServiciosseleccionadosIds.push(fiid);
+
+            ServiciosseleccionadosDatos.push({
+                fiIDServicioAfectado: fiid,
+                fcNombreServicio: fcnombre,
+                fcDescripcion: fcdescripcion
+            });
+        });
+
+        $("#badgeServicios")
+            .text(ServiciosseleccionadosIds.length + " seleccionados")
+            .removeClass("d-none");
+
+        $("#fjServiciosAfectados").val(JSON.stringify(ServiciosseleccionadosDatos));
+
+        $('#modalServicios').modal('hide');
+    });
+</script>

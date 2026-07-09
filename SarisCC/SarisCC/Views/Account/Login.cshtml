@@ -1,0 +1,105 @@
+﻿@{
+    Layout = null;
+    var returnUrl = (string)(ViewData["ReturnUrl"] ?? Context.Request.Query["ReturnUrl"].ToString());
+}
+<!DOCTYPE html>
+    <html>
+<head>
+    @* <link href="~/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/bootstrap-5.0.2-dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="~/bootstrap-5.0.2-dist/css/bootstrap.rtl.css" rel="stylesheet" />
+    <link href="~/bootstrap-5.0.2-dist/css/bootstrap.css" rel="stylesheet" />
+    <link href="~/css/metismenu.min.css" rel="stylesheet" />
+    <link href="~/css/icons.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" />
+ *@
+
+
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/metismenu.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/icons.css" rel="stylesheet" type="text/css" />
+    <link href="~/css/style.css" rel="stylesheet" type="text/css" />
+
+        <title>Login</title>
+    </head>
+    <body>
+
+    <!-- Background -->
+    <div class="account-pages"></div>
+
+    <!-- Begin page -->
+    <div class="wrapper-page">
+
+        <div class="card">
+            <div class="card-body">
+
+                <h3 class="text-center m-0">
+                    SARIS
+                    @* <a href="index.html" class="logo logo-admin"><img src="assets/images/logo.png" height="30" alt="logo"></a> *@
+                </h3>
+
+                <div class="p-3">
+                    @* <h4 class="text-muted font-18 m-b-5 text-center">Welcome Back !</h4>
+                    <p class="text-muted text-center">Sign in to continue to Agroxa.</p> *@
+
+                    <form asp-action="LoginIngresar" method="post" class="form-horizontal m-t-30">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />   <!-- CLAVE -->
+
+                        <div class="form-group">
+                            <label>Usuario o Correo</label>
+                            <input type="text" class="form-control" id="fcUsuarioCorreo" name="fcUsuarioCorreo" placeholder="Ingresa el Usuario o Correo">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" class="form-control" id="fcPassword" name="fcPassword" placeholder="Contraseña">
+                        </div>
+
+                        @* <div class="form-group row mt-3">
+                            <div class="col-6">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="fbRecordarme" name="fbRecordarme">
+                                    <label class="form-check-label" for="fbRecordarme">Recordarme</label>
+                                </div>
+                            </div>
+                            
+                        </div> *@
+                        <div class="form-group">
+                            <button class="btn btn-primary btn-lg" type="submit">Ingresar</button>
+                        </div>
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger mt-3">
+                                @string.Join("<br/>", ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage))
+                            </div>
+                        }
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        @* <div class="m-t-40 text-center">
+            <p class="text-white-50">Don't have an account ? <a href="pages-register.html" class="text-white"> Signup Now </a> </p>
+            <p class="text-muted">© 2018 Agroxa. Crafted with <i class="mdi mdi-heart text-danger"></i> by Themesbrand</p>
+        </div> *@
+
+    </div>
+
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.bundle.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.esm.min.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.esm.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    <script src="~/bootstrap-5.0.2-dist/js/bootstrap.js"></script>
+    <script src="~/js/metismenu.min.js"></script>
+    <script src="~/js/jquery.slimscroll.js"></script>
+    <script src="~/js/waves.min.js"></script>
+    <script src="~/plugins/jquery-sparkline/jquery.sparkline.min.js"></script>
+    <script src="~/js/app.js"></script>
+    </body>
+    </html>

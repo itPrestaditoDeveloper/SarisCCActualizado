@@ -1,0 +1,510 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Administracion
+@model UsuariosMaestroModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model?.fiIDUsuario ?? 0) > 0) ? "Actualizar" : "Guardar") Usuario</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+    @Html.HiddenFor(m => m.fiIDUsuario, new { id = "fiIDUsuario" })
+    @Html.HiddenFor(m => m.fcIdAspNetUser, new { id = "fcIdAspNetUser" })
+    @{
+        var fcsuf = Guid.NewGuid().ToString("N").Substring(0, 6);
+        var fbesEdicion = !string.IsNullOrWhiteSpace(Model?.fcIdAspNetUser);
+    }
+</div>
+@* <div class="btn-group btn-group-toggle col-lg-12 p-0 nav nav-pills" data-toggle="buttons"> *@
+@if (fbesEdicion)
+{
+    <div class="col-sm-12">
+        <div class="form-group">
+            <ul class="nav nav-tabs nav-tabs-custom nav-justified" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showScreen(1)" data-toggle="tab" href="#tab-info-@fcsuf" role="tab">Informacion Usuario</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" onclick="showScreen(2)" href="#tab-pass-@fcsuf" role="tab">Cambio Contraseña</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" onclick="showScreen(3)" href="#tab-roles-@fcsuf" role="tab">Roles y Permisos</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+@* </div> *@
+
+<div class="modal-body" id="screen1">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="row">
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label class="col-form-label">Primer Nombre</label>
+                        @Html.EditorFor(m => m.fcPrimerNombre, new { htmlAttributes = new { @class = "form-control", @id = "fcPrimerNombre", maxlength = "256", placeholder = "Primer Nombre" } })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label class="col-form-label">Segundo Nombre</label>
+                        @Html.EditorFor(m => m.fcSegundoNombre, new { htmlAttributes = new { @class = "form-control", @id = "fcSegundoNombre", maxlength = "256", placeholder = "Segundo Nombre" } })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label class="col-form-label">Primer Apellido</label>
+                        @Html.EditorFor(m => m.fcPrimerApellido, new { htmlAttributes = new { @class = "form-control", @id = "fcPrimerApellido", maxlength = "256", placeholder = "Primer Apellido" } })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <label class="col-form-label">Segundo Apellido</label>
+                        @Html.EditorFor(m => m.fcSegundoApellido, new { htmlAttributes = new { @class = "form-control", @id = "fcSegundoApellido", maxlength = "256", placeholder = "Segundo Apellido" } })
+                    </div>
+                </div>
+
+                <div class="col-sm-8">
+                    <div class="form-group">
+                        <label class="col-form-label">Identidad</label>
+                        @Html.EditorFor(m => m.fcDocumentoIdentificacion, new { htmlAttributes = new { @class = "form-control", @id = "fcDocumentoIdentificacion", maxlength = "256", placeholder = "Escriba una Identidad" } })
+                    </div>
+                </div>
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-form-label">Telefono</label>
+                        @Html.EditorFor(m => m.fcTelefonoMovil, new { htmlAttributes = new { @class = "form-control", @id = "fcTelefonoMovil", maxlength = "256", placeholder = "Escriba El Telefono" } })
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="col-form-label">Correo electronico</label>
+                        @Html.EditorFor(m => m.fcCorreo, new { htmlAttributes = new { @class = "form-control", @id = "fcCorreo", maxlength = "256", placeholder = "Escriba Un Correo" } })
+                    </div>
+                </div>
+                @if (!fbesEdicion)
+                {
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-form-label">Rol Usuario</label>
+                            <select id="fcIdRol" name="fcIdRol" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaRoles)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                            @* Html.DropDownListFor(model => model.fiIdRol, new SelectList(ViewBag.ListaRoles, "Value", "Text"), new { @class = "form-control select2", @style = "width:100%;" }) *@
+                        </div>
+                    </div>
+                }
+
+
+                <div class="@(fbesEdicion ? "col-sm-6" : "col-sm-4")">
+                    <div class="form-group">
+                        <label class="col-form-label">Area</label>
+
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIdAreaAsignada" name="fiIdAreaAsignada" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaAreas)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIdAreaAsignada, new SelectList(ViewBag.ListaAreas, "Value", "Text"), new { @class = "form-control select2", @style = "width:100%;" })
+                        }
+
+
+                    </div>
+                </div>
+                <div class="@(fbesEdicion ? "col-sm-6" : "col-sm-4")">
+                    <div class="form-group">
+                        <label class="col-form-label">Puesto</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDPuesto" name="fiIDPuesto" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaPuesto)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDPuesto, new SelectList(ViewBag.ListaPuesto, "Value", "Text"), new { @class = "form-control select2", @style = "width:100%;" })
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Jefe Inmediato</label>
+                        @if (!fbesEdicion)
+                        {
+                            <select id="fiIDJefeInmediato" name="fiIDJefeInmediato" class="form-control select2" style="width:100%;">
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                @foreach (var item in ViewBag.ListaUsuarios)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.fiIDJefeInmediato, new SelectList(ViewBag.ListaUsuarios, "Value", "Text"), new { @class = "form-control select2", @style = "width:100%;" })
+                            
+                        }
+                        
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Nombre Usuario</label>
+                        @Html.EditorFor(m => m.fcNombreCorto, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreCorto", maxlength = "256", placeholder = "Escriba El Nombre de Usuario ej: 'JVasquez' " } })
+                    </div>
+                </div>
+
+                @if (!fbesEdicion)
+                {
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Contraseña</label>
+                            @Html.EditorFor(m => m.fcPassword, new { htmlAttributes = new { @class = "form-control", @id = "fcPassword", maxlength = "256", placeholder = "Escriba una Contraseña" } })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Confirmar Contraseña</label>
+                            <input id="fcPasswordToken" class="form-control" type="text" placeholder="Confirmar Contraseña" />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <small class="text-muted">Si dejas vacío el password, podrás enviar un enlace de restablecimiento luego.</small>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarUsuario()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+@if (fbesEdicion)
+{
+    <div class="modal-body" id="screen2" style="display: none">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Nueva contraseña</label>
+                            <input id="fcNewPassword" class="form-control" type="password" maxlength="100" placeholder="Nueva contraseña" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-form-label">Confirmar nueva contraseña</label>
+                            <input id="fcNewPassword2" class="form-control" type="password" maxlength="100" placeholder="Confirmar nueva contraseña" />
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="CambiarPasswordUsuario()">Cambiar contraseña</button>
+        </div>
+    </div>
+
+    <div class="modal-body" id="screen3" style="display: none">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+                    
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Agregar rol</label>
+                                @Html.DropDownListFor(model => model.fcIdRol, new SelectList(ViewBag.ListaRoles, "Value", "Text"), new { @class = "form-control select2", @style = "width:100%;" })
+                            </div>
+                        </div>
+
+                    <div class="col-lg-12 mt-3">
+                        <table id="tablaPermisos" class="table table-bordered table-striped" style="width:100%;">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-12 text-right mt-3">
+                        <button type="button" class="btn btn-primary" id="btnGuardarRol">Guardar Rol</button>
+                    </div>
+                    
+                        
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+<script>
+    const fbEdicion = @((fbesEdicion).ToString().ToLower()); // true o false
+
+    $('.select2').select2({ dropdownParent: $("#MyModalBig") });
+
+    mostrarPermisos($(`#fcIdRol`).val());
+
+    $(document).ready(function () {
+        
+        tablaPermisos = $('#tablaPermisos').DataTable({
+            paging: true,            // ya lo tienes
+            searching: true,
+            ordering: true,
+            scrollY: "300px",        // altura máxima de la tabla
+            scrollCollapse: true,
+            scroller: true,          // scroll optimizado
+            destroy: true, // permite reinicializar si es necesario
+            language: {
+                emptyTable: "Seleccione un rol para ver los permisos"
+            }
+        });
+
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function () {
+            $($.fn.dataTable.tables(true)).DataTable().columns.adjust();
+        });
+    });
+
+    // Evento: cuando cambie el rol seleccionado
+    $('#fcIdRol').on('change', function () {
+        mostrarPermisos($(this).val());
+    });
+
+    function mostrarPermisos(fcIdRol){
+        //var fcIdRol = $(this).val();
+        //var fiIDUsuario = $('#fiIDUsuario').val();
+
+        if (IsNullOrEmptyOr0(fcIdRol)) return;
+
+        //tablaPermisos.clear().draw()
+
+        $.ajax({
+            url: "@Url.Action("ObtenerPermisosPorRol", "LlenarCampos")",
+            type: "GET",
+            data: { fcIdRol: fcIdRol },
+            success: function (resp) {
+
+                var tbody = $(`#tablaPermisos tbody`);
+                tablaPermisos.clear().draw();
+                if (resp && resp.fbSucces) {
+
+                    $.each(resp.fjData,function(i, item){
+                        tablaPermisos.row.add([
+                            `${item.fcTipo || ''}-${item.fcValor || ''}`,
+                            item.fcDescripcion || ''
+                        ])
+                    })
+
+                } else {
+                    tbody.append("<tr><td colspan='4' class='text-center'>No se encontraron resultados</td></tr>");
+                    toastr.warning(resp.fjData?.fcMensaje || "No se encontraron permisos.", "Aviso");
+                }
+                tablaPermisos.draw();
+            },
+            error: function () {
+                toastr.error("Error al obtener los permisos del rol", "Error");
+            }
+        });
+    }
+    
+
+    $('#btnGuardarRol').on('click', function () {
+        var fiIdUsuario = $('#fiIDUsuario').val() || 0;
+        var fcIDRol = $('#fcIdRol').val() || 0;
+        
+        var flModel = {
+            fiIDUsuario: fiIdUsuario,
+            fcIdAspNetUser: '',
+            fcIdRol: fcIDRol
+        }
+        $.ajax({
+            url: "@Url.Action("CambiarRol", "Usuarios")",
+            method: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(flModel),
+            success: function (resp) {
+                console.log(resp);
+                if (resp && resp.fbSucces) {
+                    toastr.success(resp.fcMensaje || "Rol guardado correctamente", "Éxito");
+                    CerrarModal();
+                    $('#tablaUsuarios').DataTable().ajax.reload(null, false);
+                } else {
+                    toastr.error(resp?.fcMensaje || "No se pudo guardar el rol", "Error");
+                }
+            },
+            error: function () {
+                toastr.error("Error al guardar rol y permisos", "Error");
+            }
+        });
+    });
+
+
+
+    function showScreen(screenNumber) {
+         document.getElementById('screen1').style.display = 'none';
+         document.getElementById('screen2').style.display = 'none';
+         document.getElementById('screen3').style.display = 'none';
+         document.getElementById('screen' + screenNumber).style.display = 'block';
+     }
+
+
+     function CambiarPasswordUsuario(){
+        var fiIDUsuario = $('#fiIDUsuario').val() || '';
+
+        var p1 = $('#fcNewPassword').val() || '';
+        var p2 = $('#fcNewPassword2').val() || '';
+
+        //if(IsNullOrEmptyOr0(fiIDUsuario)){ toastr.warning("El usuario aún no existe.", "Validación"); return; }
+        if(IsNullOrEmptyOr0(p1) || IsNullOrEmptyOr0(p2)){ toastr.warning("La contraseña es obligatoria.", "Validación"); return; }
+        if(p1 !== p2){ toastr.warning("Las contraseñas no coinciden.", "Validación"); return; }
+
+        var usuarioData =  {
+            fiIDUsuario: $(`#fiIDUsuario`).val(),
+            fcPassword: $(`#fcNewPassword`).val(),
+            fcPasswordNueva: $('#fcNewPassword2').val()
+        }
+
+        $.ajax({
+            url: "@Url.Action("CambiarPassword", "Usuarios")",
+            method: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(usuarioData),
+            success: function(resp){
+                if(resp && resp.fbSucces){
+                    toastr.success(resp.fcMensaje || "Contraseña actualizada", "Éxito");
+                    $('#fcNewPassword').val(''); $('#fcNewPassword2').val('');
+                }else{
+                    toastr.error(resp?.fcMensaje || "No se pudo cambiar la contraseña", "Error");
+                }
+            },
+            error: function(){ toastr.error("Error inesperado", "Error"); }
+        });
+    }
+
+    function ValidarUsuario(){
+
+        let fbesValido = true;
+
+        var campos = [
+            "fcPrimerNombre",
+            "fcPrimerApellido",
+            "fcDocumentoIdentificacion",
+            "fcTelefonoMovil",
+            "fcCorreo",
+            "fiIdAreaAsignada",
+            "fcNombreCorto",
+            "fiIDPuesto",
+            "fiIDJefeInmediato"
+        ];
+
+        if (!fbEdicion) {
+            campos.push("fcIdRol", "fcPassword", "fcPasswordToken");
+        }
+
+        campos.forEach(fcitem => {
+            if (IsNullOrEmptyOr0($(`#${fcitem}`).val())) {
+                marcarError(fcitem);
+                fbesValido = false;
+            } else {
+                eliminarError(fcitem);
+            }
+        });
+
+
+
+
+
+
+        const pass1 = $("#fcPassword").val();
+        const pass2 = $("#fcPasswordToken").val();
+        if (pass1 !== pass2) {
+            marcarError("fcPassword");
+            marcarError("fcPasswordToken");
+            toastr.warning("Las contraseñas no coinciden", "Validación");
+            fbesValido = false;
+        }
+
+        if (!fbesValido) {
+            toastr.warning("Revisa los campos obligatorios.", "Validación");
+        }
+        return fbesValido;
+    }
+
+    function GuardarUsuario(){
+        if(!ValidarUsuario()) return;
+
+            var usuarioData = {
+                fiIDUsuario: $(`#fiIDUsuario`).val(),
+                fcPrimerNombre: $("#fcPrimerNombre").val(),
+                fcSegundoNombre: $("#fcSegundoNombre").val(),
+                fcPrimerApellido: $("#fcPrimerApellido").val(),
+                fcSegundoApellido: $("#fcSegundoApellido").val(),
+                fcDocumentoIdentificacion: $("#fcDocumentoIdentificacion").val(),
+                fcTelefonoMovil: $("#fcTelefonoMovil").val(),
+                fcBuzondeCorreo: $("#fcBuzondeCorreo").val(),
+                fcIdRol: $("#fcIdRol").val(),
+                fiIdAreaAsignada: $("#fiIdAreaAsignada").val(),
+                fcNombreCorto: $("#fcNombreCorto").val(),
+                fcPassword: $("#fcPassword").val(),
+                fiIDPuesto: $("#fiIDPuesto").val(),
+                fiIDJefeInmediato: $(`#fiIDJefeInmediato`).val(),
+                fcCorreo: $(`#fcCorreo`).val(),
+                fcIdAspNetUser: $(`#fcIdAspNetUser`).val(),
+            };
+
+            $.ajax({
+                url: "@Url.Action("EdInsertar", "Usuarios")",
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(usuarioData),
+                success: function (response) {
+                    if(response && response.fbSucces){
+                        toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                        CerrarModal();
+                        $('#tablaUsuarios').DataTable().ajax.reload(null, false);
+                    }else{
+                        toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                    }
+                },
+                error: function () {
+                    toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+                }
+            });
+
+        
+    }
+</script>

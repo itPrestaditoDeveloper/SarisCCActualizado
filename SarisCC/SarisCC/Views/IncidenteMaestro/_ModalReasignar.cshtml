@@ -1,0 +1,118 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteMaestroModel
+
+<div class="modal-header bg-primary text-white">
+    <h5 class="modal-title">
+        @(Model.fiIDEstado == 2 ? "Asignar Usuario" : "Reasignar Área")
+    </h5>
+    <button type="button" class="close" data-dismiss="modal">
+        <span>&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <form id="FormReasignar">
+        @Html.HiddenFor(m => m.fiIDIncidente, new { id = "fiIDIncidente" })
+        <input type="hidden" name="fcTipo" value="@Model.fcNombreEstado" />
+
+        @if (Model.fiIDEstado == 2)
+        {
+            <div class="form-group">
+                <label>Usuario a asignar</label>
+                <select id="fiIDUsuario" name="fiIDUsuario" class="form-control select2">
+                    <option value="" disabled selected>Seleccione...</option>
+                    @foreach (var item in ViewBag.ListadoUsuarios)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+        }
+        else
+        {
+            <div class="form-group">
+                <label>Área a asignar</label>
+                <select id="fiIDArea" name="fiIDArea" class="form-control select2">
+                    <option value="" disabled selected>Seleccione...</option>
+                    @foreach (var item in ViewBag.ListadoAreas)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+        }
+
+        <div class="form-group">
+            <label>Comentario</label>
+            @Html.EditorFor(m => m.fcComentario, new { htmlAttributes = new { @class = "form-control", @id = "fcComentario", placeholder = "Comentario" } })
+        </div>
+    </form>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" onclick="GuardarReasignacion()">Guardar</button>
+</div>
+
+<script>
+    $('.select2').select2({ dropdownParent: $("#MyModalBig") });
+
+    function validarReasignacion(){
+        let fbesValido = true;
+        const CamposReasignacion = [
+            "fcComentario",
+        ];
+
+
+        CamposReasignacion.forEach(fcitem => {
+            if (IsNullOrEmptyOr0($(`#${fcitem}`).val())) {
+                marcarError(fcitem);
+                fbesValido = false;
+            } else {
+                eliminarError(fcitem);
+            }
+        });
+        console.log(fbesValido);
+        if (!fbesValido) {
+            toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación");
+            return false;
+        }
+        return fbesValido;
+
+    }
+
+    function GuardarReasignacion(){
+        if(!validarReasignacion()) return;
+
+        var Reasignar = {
+            'fiIDIncidente': $('#fiIDIncidente').val(),
+            'fiIDAreaAsignada':     $('#fiIDArea').val(),
+            'fiIDUsuarioAsignado':  $('#fiIDUsuario').val(),
+            'fcComentario': $('#fcComentario').val()
+        }
+        
+        $.ajax({
+            url: "@Url.Action("Reasignacion", "IncidenteMaestro")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Reasignar),
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaIncidencias').DataTable().ajax.reload(null, false);
+                }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function (datae) {
+                console.log(datae);
+                toastr.error(datae.message, 'Edicion');
+                CerrarModal();
+            }
+        });
+
+
+    }
+
+
+</script>

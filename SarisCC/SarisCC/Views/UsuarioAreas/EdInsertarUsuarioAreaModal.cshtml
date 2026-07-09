@@ -1,0 +1,120 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Administracion
+@model AreasModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model?.fiIdArea ?? 0) > 0) ? "Actualizar" : "Guardar") Área</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIdArea, new { id = "fiIdArea" })
+
+    <div class="form-group">
+        <label>Nombre del Área</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreArea, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreArea", maxlength = "150", placeholder = "Nombre del Área" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción</label>
+        <div class="input-group mar-btm">
+            @Html.TextAreaFor(m => m.fcDescripcion, new { @class = "form-control", @id = "fcDescripcion", rows = "3", maxlength = "300", placeholder = "Descripción (opcional)" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Correo Electrónico</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcCorreoElectronico, new { htmlAttributes = new { @class = "form-control", @id = "fcCorreoElectronico", type = "email", maxlength = "150", placeholder = "correo@dominio.com" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Nivel</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fiNivel, new { htmlAttributes = new { @class = "form-control", @id = "fiNivel", type = "number", min = "1", step = "1", placeholder = "Nivel (ej. 1, 2, 3)" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Gerencia</label>
+        <div class="input-group mar-btm">
+            @Html.DropDownListFor(model => model.fiIDGerencia, new SelectList(ViewBag.ListadoGerencias, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Usuario Responsable</label>
+        <div class="input-group mar-btm">
+            @Html.DropDownListFor(model => model.fiUsuarioResponsable, new SelectList(ViewBag.ListadoUsuariosResponsables, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+        </div>
+        
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarUsuarioArea()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarUsuarioArea() {
+        var ok = true;
+
+        var fcNombreArea = $('#fcNombreArea').val();
+        var fiIDGerencia = $('#fiIDGerencia').val();
+        var fiUsuarioResponsable = $('#fiUsuarioResponsable').val();
+        var fiNivel = $('#fiNivel').val();
+        var fcCorreoElectronico = $('#fcCorreoElectronico').val();
+
+        if (IsNullOrEmptyOr0(fcNombreArea)) { marcarError('fcNombreArea'); ok = false; } else { eliminarError('fcNombreArea'); }
+        if (IsNullOrEmptyOr0(fiIDGerencia)) { marcarError('fiIDGerencia'); ok = false; } else { eliminarError('fiIDGerencia'); }
+        if (IsNullOrEmptyOr0(fiUsuarioResponsable)) { marcarError('fiUsuarioResponsable'); ok = false; } else { eliminarError('fiUsuarioResponsable'); }
+        if (IsNullOrEmptyOr0(fiNivel)) { marcarError('fiNivel'); ok = false; } else { eliminarError('fiNivel'); }
+
+        // Validación suave de correo (si no viene vacío)
+        if (IsNullOrEmptyOr0(fcCorreoElectronico)) {marcarError('fcCorreoElectronico'); ok = false;} else { eliminarError('fcCorreoElectronico'); }
+
+        if (!ok) {
+            toastr.warning("Completa los campos obligatorios (Nombre, Gerencia, Responsable, Nivel).", "Validación");
+            return false;
+        }
+        return true;
+    }
+
+    function GuardarUsuarioArea() {
+        var area = {
+            'fiIdArea': parseInt($('#fiIdArea').val() || 0),
+            'fcNombreArea': $('#fcNombreArea').val(),
+            'fcDescripcion': $('#fcDescripcion').val(),
+            'fcCorreoElectronico': $('#fcCorreoElectronico').val(),
+            'fiUsuarioResponsable': parseInt($('#fiUsuarioResponsable').val() || 0),
+            'fiNivel': parseInt($('#fiNivel').val() || 0),
+            'fiIDGerencia': parseInt($('#fiIDGerencia').val() || 0)
+        };
+
+        if (!ValidarUsuarioArea()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "UsuarioAreas")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(area),
+            success: function (response) {
+                if (response && response.fbSucces) {
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaUsuarioAreas').DataTable().ajax.reload(null, false);
+                } else {
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

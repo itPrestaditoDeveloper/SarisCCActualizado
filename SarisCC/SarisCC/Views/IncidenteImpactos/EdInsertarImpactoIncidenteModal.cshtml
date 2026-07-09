@@ -1,0 +1,88 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteImpactoModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDImpacto > 0) ? "Actualizar" : "Guardar")) Impacto</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDImpacto)
+
+    <div class="form-group">
+        <label>Nombre Impacto</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreImpacto, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreImpacto" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripcion</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcion, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcion" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Nivel</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fiNivel, new { htmlAttributes = new { @class = "form-control", @id = "fiNivel" } })
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Valor</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fiValor, new { htmlAttributes = new { @class = "form-control", @id = "fiValor" } })
+        </div>
+    </div>
+
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarImpacto()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarImpacto(){
+        var ok = true;
+        var fcNombreImpacto = $(`#fcNombreImpacto`).val();
+        if (IsNullOrEmptyOr0(fcNombreImpacto)){marcarError("fcNombreImpacto"); ok = false}else{eliminarError("fcNombreImpacto")}
+        if (!ok) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarImpacto(){
+        var Impacto = {
+            'fiIDImpacto': $(`#fiIDImpacto`).val(),
+            'fcNombreImpacto': $(`#fcNombreImpacto`).val(),
+            'fcDescripcion': $(`#fcDescripcion`).val(),
+            'fiValor': $(`#fiValor`).val(),
+            'fiNivel': $(`#fiNivel`).val()
+            //'fbActivo': $(`#fbActivo`).is(':checked')
+        };
+        if(!ValidarImpacto()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "IncidenteImpactos")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Impacto),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaImpactos').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                //CerrarModal();
+            }
+        });
+    }
+</script>

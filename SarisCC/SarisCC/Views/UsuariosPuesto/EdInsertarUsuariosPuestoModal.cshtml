@@ -1,0 +1,76 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Administracion
+@model PuestosModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model?.fiIDPuesto ?? 0) > 0) ? "Actualizar" : "Guardar") Puesto</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDPuesto, new { id = "fiIDPuesto" })
+
+    <div class="form-group">
+        <label>Nombre del Puesto</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombrePuesto, new { htmlAttributes = new { @class = "form-control", @id = "fcNombrePuesto", maxlength = "150", placeholder = "Nombre del Puesto" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción</label>
+        <div class="input-group mar-btm">
+            @Html.TextAreaFor(m => m.fcDescripcion, new { @class = "form-control", @id = "fcDescripcion", rows = "3", maxlength = "300", placeholder = "Descripción (opcional)" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarPuesto()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarPuesto(){
+        var ok = true;
+        var fcNombrePuesto = $('#fcNombrePuesto').val();
+
+        if (IsNullOrEmptyOr0(fcNombrePuesto)) { marcarError('fcNombrePuesto'); ok = false; } else { eliminarError('fcNombrePuesto'); }
+
+        if (!ok) {
+            toastr.warning("El nombre del puesto es obligatorio.", "Validación");
+            return false;
+        }
+        return true;
+    }
+
+    function GuardarPuesto(){
+        var puesto = {
+            'fiIDPuesto': parseInt($('#fiIDPuesto').val() || 0),
+            'fcNombrePuesto': $('#fcNombrePuesto').val(),
+            'fcDescripcion': $('#fcDescripcion').val()
+        };
+
+        if(!ValidarPuesto()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "UsuariosPuesto")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(puesto),
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaUsuariosPuesto').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,61 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model TipoBitacoraModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDTipoBitacora > 0) ? "Actualizar" : "Guardar")) Tipo Bitácora</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDTipoBitacora)
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreTipo, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreTipo" } })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarTipoBitacora()" class="btn btn-primary">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarTipoBitacora(){
+      var ok = true;
+      if (IsNullOrEmptyOr0($('#fcNombreTipo').val())){marcarError("fcNombreTipo"); ok=false}else{eliminarError("fcNombreTipo")}
+      
+      if(!ok){ toastr.warning("Todos los campos son obligatorios","Validación"); return false; }
+      return true;
+    }
+
+    function GuardarTipoBitacora(){
+      var item = {
+        'fiIDTipoBitacora': $('#fiIDTipoBitacora').val(),
+        'fcNombreTipo': $('#fcNombreTipo').val(),
+        
+      };
+      if(!ValidarTipoBitacora()) return false;
+
+      $.ajax({
+        url: "@Url.Action("EdInsertar", "TiposBitacora")",
+        type: "POST",
+        contentType:"application/json; charset=utf-8",
+        data: JSON.stringify(item),
+        success: function(response){
+          if(response.fbSucces){
+            toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+            CerrarModal();
+            $('#tablaTiposBitacora').DataTable().ajax.reload(null,false);
+          }else{
+            toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+          }
+        },
+        error: function(){ toastr.error('Error inesperado, consulte con Sistemas','Error'); }
+      });
+    }
+</script>

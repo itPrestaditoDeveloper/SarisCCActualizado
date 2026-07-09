@@ -1,0 +1,284 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\accesodatos\\modelos\\respuestamodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|solutionrelative:accesodatos\\modelos\\respuestamodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\controllers\\incidente\\incidentemaestrocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\controllers\\incidente\\incidentemaestrocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\views\\incidentemaestro\\__modalgestionestado.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\views\\incidentemaestro\\__modalgestionestado.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E9A0A3D8-8FDB-4A43-8905-5C2CEAD0C37A}|SarisCC.Programacion\\SarisCC.Programacion.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc.programacion\\servicios\\seguridad\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E9A0A3D8-8FDB-4A43-8905-5C2CEAD0C37A}|SarisCC.Programacion\\SarisCC.Programacion.csproj|solutionrelative:sariscc.programacion\\servicios\\seguridad\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\controllers\\seguridad\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\controllers\\seguridad\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\views\\incidentemaestro\\_modalreasignar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\views\\incidentemaestro\\_modalreasignar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\accesodatos\\repositorio\\incidentes\\incidentemaestrorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|solutionrelative:accesodatos\\repositorio\\incidentes\\incidentemaestrorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E9A0A3D8-8FDB-4A43-8905-5C2CEAD0C37A}|SarisCC.Programacion\\SarisCC.Programacion.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc.programacion\\servicios\\incidentes\\incidentemaestroservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E9A0A3D8-8FDB-4A43-8905-5C2CEAD0C37A}|SarisCC.Programacion\\SarisCC.Programacion.csproj|solutionrelative:sariscc.programacion\\servicios\\incidentes\\incidentemaestroservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\views\\incidentemaestro\\edinsertarincidentemodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\views\\incidentemaestro\\edinsertarincidentemodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\accesodatos\\modelos\\incidentes\\modelostipotablasql\\incidentesadjuntostvp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|solutionrelative:accesodatos\\modelos\\incidentes\\modelostipotablasql\\incidentesadjuntostvp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\accesodatos\\modelos\\incidentes\\incidentemaestromodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56D7E397-DCEE-41C4-A8C6-68A66FD08A35}|AccesoDatos\\SarisCC.AccesoDatos.csproj|solutionrelative:accesodatos\\modelos\\incidentes\\incidentemaestromodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\views\\incidentemaestro\\_modalconfiguraciondeinfraestructuraci.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\views\\incidentemaestro\\_modalconfiguraciondeinfraestructuraci.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\views\\incidentemaestro\\_modalserviciosafectados.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\views\\incidentemaestro\\_modalserviciosafectados.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|c:\\users\\pc\\documents\\proyectos\\sariscc\\sariscc\\sariscc\\wwwroot\\css\\estilospersonalizados.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB95A8D1-EE46-4F6B-98EA-D6708BA6875E}|SarisCC\\SarisCC.csproj|solutionrelative:sariscc\\wwwroot\\css\\estilospersonalizados.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RespuestaModel.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\RespuestaModel.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Modelos\\RespuestaModel.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\RespuestaModel.cs",
+              "RelativeToolTip": "AccesoDatos\\Modelos\\RespuestaModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T15:46:00.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ModalReasignar.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalReasignar.cshtml",
+              "RelativeDocumentMoniker": "SarisCC\\Views\\IncidenteMaestro\\_ModalReasignar.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalReasignar.cshtml",
+              "RelativeToolTip": "SarisCC\\Views\\IncidenteMaestro\\_ModalReasignar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-26T17:19:58.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "__ModalGestionEstado.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\__ModalGestionEstado.cshtml",
+              "RelativeDocumentMoniker": "SarisCC\\Views\\IncidenteMaestro\\__ModalGestionEstado.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\__ModalGestionEstado.cshtml",
+              "RelativeToolTip": "SarisCC\\Views\\IncidenteMaestro\\__ModalGestionEstado.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T20:51:18.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EdInsertarIncidenteModal.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\EdInsertarIncidenteModal.cshtml",
+              "RelativeDocumentMoniker": "SarisCC\\Views\\IncidenteMaestro\\EdInsertarIncidenteModal.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\EdInsertarIncidenteModal.cshtml",
+              "RelativeToolTip": "SarisCC\\Views\\IncidenteMaestro\\EdInsertarIncidenteModal.cshtml",
+              "ViewState": "AgIAAKUCAAAAAAAAAAAqwLcCAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T20:49:13.915Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_ModalConfiguraciondeInfraestructuraCI.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalConfiguraciondeInfraestructuraCI.cshtml",
+              "RelativeDocumentMoniker": "SarisCC\\Views\\IncidenteMaestro\\_ModalConfiguraciondeInfraestructuraCI.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalConfiguraciondeInfraestructuraCI.cshtml",
+              "RelativeToolTip": "SarisCC\\Views\\IncidenteMaestro\\_ModalConfiguraciondeInfraestructuraCI.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAHkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T17:14:28.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_ModalServiciosAfectados.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalServiciosAfectados.cshtml",
+              "RelativeDocumentMoniker": "SarisCC\\Views\\IncidenteMaestro\\_ModalServiciosAfectados.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Views\\IncidenteMaestro\\_ModalServiciosAfectados.cshtml",
+              "RelativeToolTip": "SarisCC\\Views\\IncidenteMaestro\\_ModalServiciosAfectados.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADUAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-25T17:14:00.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "SarisCC\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "SarisCC\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-25T17:03:31.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "EstilosPersonalizados.css",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\css\\EstilosPersonalizados.css",
+              "RelativeDocumentMoniker": "SarisCC\\wwwroot\\css\\EstilosPersonalizados.css",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\css\\EstilosPersonalizados.css",
+              "RelativeToolTip": "SarisCC\\wwwroot\\css\\EstilosPersonalizados.css",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAIwFEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-25T16:58:48.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "SarisCC\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "SarisCC\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-25T16:58:26.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Controllers\\Seguridad\\AccountController.cs",
+              "RelativeDocumentMoniker": "SarisCC\\Controllers\\Seguridad\\AccountController.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Controllers\\Seguridad\\AccountController.cs",
+              "RelativeToolTip": "SarisCC\\Controllers\\Seguridad\\AccountController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAtwB4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T16:24:58.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IncidenteMaestroController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Controllers\\Incidente\\IncidenteMaestroController.cs",
+              "RelativeDocumentMoniker": "SarisCC\\Controllers\\Incidente\\IncidenteMaestroController.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC\\Controllers\\Incidente\\IncidenteMaestroController.cs",
+              "RelativeToolTip": "SarisCC\\Controllers\\Incidente\\IncidenteMaestroController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAmwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T16:24:58.058Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC.Programacion\\Servicios\\Seguridad\\AccountService.cs",
+              "RelativeDocumentMoniker": "SarisCC.Programacion\\Servicios\\Seguridad\\AccountService.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC.Programacion\\Servicios\\Seguridad\\AccountService.cs",
+              "RelativeToolTip": "SarisCC.Programacion\\Servicios\\Seguridad\\AccountService.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAzwCcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T16:24:58.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IncidenteMaestroService.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC.Programacion\\Servicios\\Incidentes\\IncidenteMaestroService.cs",
+              "RelativeDocumentMoniker": "SarisCC.Programacion\\Servicios\\Incidentes\\IncidenteMaestroService.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\SarisCC.Programacion\\Servicios\\Incidentes\\IncidenteMaestroService.cs",
+              "RelativeToolTip": "SarisCC.Programacion\\Servicios\\Incidentes\\IncidenteMaestroService.cs",
+              "ViewState": "AgIAAGgBAAAAAAAAAAAAwHIBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T16:04:24.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IncidentesAdjuntosTVP.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\Incidentes\\ModelosTipoTablaSQL\\IncidentesAdjuntosTVP.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Modelos\\Incidentes\\ModelosTipoTablaSQL\\IncidentesAdjuntosTVP.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\Incidentes\\ModelosTipoTablaSQL\\IncidentesAdjuntosTVP.cs",
+              "RelativeToolTip": "AccesoDatos\\Modelos\\Incidentes\\ModelosTipoTablaSQL\\IncidentesAdjuntosTVP.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T15:55:02.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IncidenteMaestroRepository.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Repositorio\\Incidentes\\IncidenteMaestroRepository.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Repositorio\\Incidentes\\IncidenteMaestroRepository.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Repositorio\\Incidentes\\IncidenteMaestroRepository.cs",
+              "RelativeToolTip": "AccesoDatos\\Repositorio\\Incidentes\\IncidenteMaestroRepository.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAIwD0AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T15:53:59.114Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IncidenteMaestroModel.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\Incidentes\\IncidenteMaestroModel.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Modelos\\Incidentes\\IncidenteMaestroModel.cs",
+              "ToolTip": "C:\\Users\\PC\\Documents\\Proyectos\\SarisCC\\SarisCC\\AccesoDatos\\Modelos\\Incidentes\\IncidenteMaestroModel.cs",
+              "RelativeToolTip": "AccesoDatos\\Modelos\\Incidentes\\IncidenteMaestroModel.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAADwv6wAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T15:52:16.068Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

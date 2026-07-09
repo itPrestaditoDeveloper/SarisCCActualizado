@@ -1,0 +1,83 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model TipoIncidenteSolucionModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDTipoIncidenteSolucion > 0) ? "Actualizar" : "Guardar")) Sub Categoria Solucion (Solución)</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDTipoIncidenteSolucion)
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreTipo, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreTipo" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcion, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcion" } })
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Categoria Resolucion</label>
+        <div class="input-group mar-btm">
+            @Html.DropDownListFor(model => model.fiIDCategoriaResolucion, new SelectList(ViewBag.ListadoCategorias, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarTipoIncidenteSolucion()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarTipoIncidenteSolucion(){
+        var ok = true;
+        var nombre = $('#fcNombreTipo').val();
+        var desc   = $('#fcDescripcion').val();
+        var fiIDCategoriaResolucion   = $('#fiIDCategoriaResolucion').val();
+
+        if (IsNullOrEmptyOr0(nombre)){marcarError("fcNombreTipo"); ok = false}else{eliminarError("fcNombreTipo")}
+        if (IsNullOrEmptyOr0(desc)){marcarError("fcDescripcion"); ok = false}else{eliminarError("fcDescripcion")}
+
+        if (!ok) { toastr.warning("Todos los campos son obligatorios", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarTipoIncidenteSolucion(){
+        var item = {
+            'fiIDTipoIncidenteSolucion': $('#fiIDTipoIncidenteSolucion').val(),
+            'fcNombreTipo': $('#fcNombreTipo').val(),
+            'fcDescripcion': $('#fcDescripcion').val(),
+            'fiIDCategoriaResolucion': $('#fiIDCategoriaResolucion').val()
+        };
+        if(!ValidarTipoIncidenteSolucion()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "IncidenteSubCategoriaSolucion")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(item),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaTiposIncidenteSolucion').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Catálogo de Permisos";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Catálogo de Permisos</h4>
+            <button class="btn btn-primary" id="btnNuevo" onclick="EdInsertarPermiso()">Nuevo Permiso</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+                    <table id="tablaPermisos" class="table table-bordered dt-responsive nowrap" style="border-collapse:collapse;border-spacing:0;width:100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tablaPermisos = $('#tablaPermisos').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            autoWidth: true,
+            responsive: true,
+            language: {
+                "emptyTable": "No se encontraron resultados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Último" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_.",
+                "infoEmpty": "No hay registros para mostrar.",
+                "search": "Buscar:"
+            },
+            order: [[1, "asc"], [2, "asc"]],
+            ajax: {
+                url: '@Url.Action("ListadoPermisos", "Permisos")',
+                method: "GET",
+                dataSrc: function (data) { return data; }
+            },
+            columns: [
+                {
+                    data: null, className: "text-center",
+                    render: function (data) {
+                        const id = data.fiIDPermiso ?? data.fiIdPermiso ?? data.id;
+                        return `
+                            <p class="demo mb-0">
+                                <a href="javascript:void(0);" onclick="EliminarPermiso('${id}')" class="btn btn-outline-danger btn-icon" title="Eliminar">
+                                    <i class="mdi mdi-close"></i>
+                                </a>
+                                <a href="javascript:void(0);" onclick="EdInsertarPermiso('${id}')" class="btn btn-outline-success btn-icon" title="Editar">
+                                    <i class="mdi mdi-pencil"></i>
+                                </a>
+                            </p>`;
+                    }
+                },
+                { data: 'fcTipo' },
+                { data: 'fcValor' },
+                { data: 'fcDescripcion', defaultContent: '' }
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Catálogo de Permisos", filename: "Permisos", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1,2,3] } },
+                { extend: 'csvHtml5',   text: 'CSV',   className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1,2,3] } },
+                { extend: 'copyHtml5',  text: 'Copiar',className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1,2,3] } },
+                { extend: 'print',      text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1,2,3] } }
+            ],
+        });
+
+        function EdInsertarPermiso(fiIDPermiso = ''){
+            $.ajax({
+                url: "@Url.Action("EdInsertarPermisoModal", "Permisos")",
+                method: "get",
+                data: { id: fiIDPermiso },
+                success: function (resp) { ShowModalBasicoNormal(resp); },
+                error: function () {
+                    Swal.fire({ icon: "error", title: "Ocurrió un error al cargar el formulario" });
+                }
+            });
+        }
+
+        function EliminarPermiso(id){
+            Swal.fire({
+                title: "¿Estás seguro?",
+                text: "No podrás revertir esto.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Sí, eliminar"
+            }).then((result) => {
+                if (result.value) {
+                    $.ajax({
+                        url: "@Url.Action("EliminarPermiso", "Permisos")",
+                        method: "get",
+                            data: { fiid: id },
+                        success: function (resp) {
+                            if(resp && resp.fbSucces){
+                                Swal.fire({ title: "Eliminado", text: resp.fcMensaje || "El registro ha sido eliminado.", icon: "success" });
+                                $('#tablaPermisos').DataTable().ajax.reload(null, false);
+                            } else {
+                                Swal.fire({ icon: "error", title: resp?.fcMensaje || "Error al eliminar" });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({ position: "top-end", icon: "error", title: "Ocurrió un error", showConfirmButton: false, timer: 1500 });
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}

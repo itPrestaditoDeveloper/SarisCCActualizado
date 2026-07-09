@@ -1,0 +1,86 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteUrgenciaModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDUrgencia > 0) ? "Actualizar" : "Guardar")) Urgencia</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDUrgencia)
+
+    <div class="form-group">
+        <label>Nombre Urgencia</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreUrgencia, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreUrgencia" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripcion</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcion, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcion" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Nivel</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fiNivel, new { htmlAttributes = new { @class = "form-control", @id = "fiNivel" } })
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Tiempo</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fiTiempo, new { htmlAttributes = new { @class = "form-control", @id = "fiTiempo" } })
+        </div>
+    </div>
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarUrgencia()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarUrgencia(){
+        var ok = true;
+        var fcNombreUrgencia = $(`#fcNombreUrgencia`).val();
+        if (IsNullOrEmptyOr0(fcNombreUrgencia)){marcarError("fcNombreUrgencia"); ok = false}else{eliminarError("fcNombreUrgencia")}
+        if (!ok) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarUrgencia(){
+        var Urgencia = {
+            'fiIDUrgencia': $(`#fiIDUrgencia`).val(),
+            'fcNombreUrgencia': $(`#fcNombreUrgencia`).val(),
+            'fcDescripcion': $(`#fcDescripcion`).val(),
+            'fiNivel': $(`#fiNivel`).val(),
+            'fiTiempo': $(`#fiTiempo`).val()
+        };
+        if(!ValidarUrgencia()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "IncidenteUrgencias")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Urgencia),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaUrgencias').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                CerrarModal();
+            }
+        });
+    }
+</script>

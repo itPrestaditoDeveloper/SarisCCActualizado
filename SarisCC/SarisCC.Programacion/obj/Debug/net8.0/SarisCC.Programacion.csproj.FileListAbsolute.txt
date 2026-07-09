@@ -1,0 +1,31 @@
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.deps.json
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.pdb
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.csproj.AssemblyReference.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.AssemblyInfoInputs.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.AssemblyInfo.cs
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.csproj.CoreCompileInputs.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC..798E7BD9.Up2Date
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\refint\SarisCC.Programacion.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.pdb
+C:\Users\Edgardo Mancia\Music\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\ref\SarisCC.Programacion.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.deps.json
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.Programacion.pdb
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\bin\Debug\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.csproj.AssemblyReference.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.AssemblyInfoInputs.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.AssemblyInfo.cs
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.csproj.CoreCompileInputs.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.sourcelink.json
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC..798E7BD9.Up2Date
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\refint\SarisCC.Programacion.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\SarisCC.Programacion.pdb
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\SarisCC.Programacion\obj\Debug\net8.0\ref\SarisCC.Programacion.dll

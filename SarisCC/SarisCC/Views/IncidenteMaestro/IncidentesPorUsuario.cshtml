@@ -1,0 +1,114 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IEnumerable<IncidenteMaestroModel>
+
+<div class="modal-header text-white bg-primary">
+    <h5 class="modal-title">Incidentes Pendientes</h5>
+    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <table id="tablaIncidencias" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Acciones</th>
+                <th>Estado</th>
+                <th>Titulo</th>
+                <th>Descripcion</th>
+                <th>Solicitante</th>
+                <th>Area Solicitante</th>
+                <th>Usuario Asignado</th>
+                <th>Area Asignada</th>
+                <th>Prioridad</th>
+                <th>Tiempo Transcurrido</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox"
+                               class="chkIncidentesUsuarios"
+                               name="serviciosSeleccionados"
+                               value="@item.fiIDIncidente"
+                               data-nombre="@item.fcTituloIncidente"
+                               data-descripcion="@item.fcDescripcionIncidente"/>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-outline-success btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="mdi mdi-drag-vertical"></i> Acciones
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalReasignar(${data.fiIDIncidente},7)">
+                                    <i class="mdi mdi-swap-horizontal"></i> Reasignar Área
+                                </a>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="AbrirModalReasignar(${data.fiIDIncidente},2,${data.fiIDAreaAsignada})">
+                                    <i class="mdi mdi-account-plus"></i> Asignar Usuario
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="javascript:void(0);" onclick="AbrirModalGestion(${data.fiIDIncidente},5)">
+                                    <i class="mdi mdi-close-circle"></i> Cerrar
+                                </a>
+                            </div>
+                        </div>
+                    </td>
+                    <td><a > <span class="btn-sm btn-block  badge badge-@item.fcClasseColor">@item.fcNombreEstado</span> </a></td>
+                    <td>@item.fcCodigoIncidente | @item.fcTituloIncidente</td>
+                    <td>@item.fcDescripcionIncidente</td>
+                    <td>@item.fcUsuarioSolicitante</td>
+                    <td>@item.fcAreaSolicitante</td>
+                    <td>@item.fcUsuarioAsignado</td>
+                    <td>@item.fcAreaAsignada</td>
+                    <td>@item.fcNombrePrioridad</td>
+                    <td></td>
+                </tr>
+            } 
+        </tbody>
+
+
+    </table>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+
+        <button type="button" onclick="CambiarUsuario(1)" class="btn btn-primary" id="BotonBuardarModal">Cerrar</button>
+        <button type="button" onclick="CambiarUsuario(2)" class="btn btn-primary" id="BotonBuardarModal">Reasignar Area</button>
+        <button type="button" onclick="CambiarUsuario(3)" class="btn btn-primary" id="BotonBuardarModal">Reasignar Usuario</button>
+        <button type="button" onclick="CambiarUsuario(4)" class="btn btn-primary" id="BotonBuardarModal">Regresar al Solicitante</button>
+    </div>
+</div>
+
+<script>
+
+    var tablaIncidencias = $(`#tablaIncidencias`).DataTable({
+        paging: true,
+        searching: true,
+        ordering: true,
+        scrollX: true,
+    });
+
+
+    function CerrarCambiarIncidentes(){
+        var seleccionados = [];
+    $(".chkIncidentesUsuarios:checked").each(function () {
+        seleccionados.push(parseInt($(this).val())); // toma el valor (fiIDIncidente)
+    });
+
+    if (seleccionados.length === 0) {
+        Swal.fire({
+            icon: "warning",
+            title: "Seleccione al menos un incidente",
+            showConfirmButton: false,
+            timer: 1500
+        });
+        return;
+    }
+
+    console.log("IDs seleccionados:", seleccionados);
+    }
+
+</script>

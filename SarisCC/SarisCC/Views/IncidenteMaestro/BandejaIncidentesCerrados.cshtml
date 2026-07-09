@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Incidentes Cerrados";
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-title-box d-flex justify-content-between align-items-center">
+            <h4 class="page-title">Incidentes Cerrados</h4>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Saris</a></li>
+                <li class="breadcrumb-item"><a href="javascript:void(0);">Incidentes</a></li>
+                <li class="breadcrumb-item active">Cerrados</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card m-b-20">
+                <div class="card-body">
+
+                    <table id="tablaIncidenciasCerradas" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Acciones</th>
+                                <th>Estado</th>
+                                <th>Titulo</th>
+                                <th>Descripcion</th>
+                                <th>Solicitante</th>
+                                <th>Area Solicitante</th>
+                                <th>Usuario Asignado</th>
+                                <th>Area Asignada</th>
+                                <th>Categoria Apertura</th>
+                                <th>SubCategoria Apertura</th>
+                                <th>Urgencia</th>
+                                <th>Impacto</th>
+                                <th>Prioridad</th>
+                                <th>Categoria Resolucion</th>
+                                <th>SubCategoria Resolucion</th>
+                                <th>Fecha Creacion</th>
+                                <th>Fecha de Cierre</th>
+                                <th>Usuario Ultima Actualizacion</th>
+                                <th>Motivo</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var tablaIncidenciasCerradas = $('#tablaIncidenciasCerradas').dataTable({
+            dom: "<'row mb-3'<'col-sm-12 col-md-6 d-flex align-items-center justify-content-start'f><'col-sm-12 col-md-6 d-flex align-items-center justify-content-end'B>>" +
+                 "<'row'<'col-sm-12'tr>>" +
+                 "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            autoWidth: false,
+            responsive: false,
+            scrollX: true,
+            language: {
+                "emptyTable": "No se encontraron incidentes cerrados.",
+                "paginate": { first: "Primero", previous: "Anterior", next: "Siguiente", last: "Ultimo" },
+                "lengthMenu": " _MENU_ ",
+                "info": "Mostrando registros del _START_ al _END_ de _TOTAL_ registros totales.",
+                "infoEmpty": "No hay registros para mostrar.",
+            },
+            order: [[2, "desc"]],
+            ajax: {
+                url: '@Url.Action("ListadoIncidenciasCerradas", "IncidenteMaestro")',
+                method: "GET",
+                dataSrc: function (data) { return data; }
+            },
+            columns: [
+                {
+                    data: null,
+                    className: "text-center",
+                    render: function (data) {
+                        // Para incidentes cerrados: solo lectura + ver bitacora
+                        return `
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-success btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="mdi mdi-drag-vertical"></i> Acciones
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="VerIncidenteCerrado(${data.fiIDIncidente})">
+                                            <i class="mdi mdi-eye"></i> Ver Detalle
+                                        </a>
+                                        <a class="dropdown-item" href="javascript:void(0);" onclick="verBitacoraCerrado(${data.fiIDIncidente})">
+                                            <i class="mdi mdi-book-open-variant"></i> Ver Bitacora
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return `<a href="javascript:void(0)" onclick="verBitacoraCerrado(${data.fiIDIncidente})"> <span class="btn-sm btn-block badge badge-${data.fcClasseColor}">${data.fcNombreEstado}</span> </a>`;
+                    }
+                },
+                {
+                    data: null,
+                    render: function (data) {
+                        return `${data.fcCodigoIncidente} | ${data.fcTituloIncidente}`;
+                    }
+                },
+                { data: 'fcDescripcionIncidente' },
+                { data: 'fcUsuarioSolicitante' },
+                { data: 'fcAreaSolicitante' },
+                { data: 'fcUsuarioAsignado' },
+                { data: 'fcAreaAsignada' },
+                { data: 'fcNombreCategoria' },
+                { data: 'fcNombreTipo' },
+                { data: 'fcNombreUrgencia' },
+                { data: 'fcNombreImpacto' },
+                { data: 'fcNombrePrioridad' },
+                { data: 'fcCategoriaResolucion' },
+                { data: 'fcSubCategoriaSolucion' },
+                { data: 'fdFechaCreacion' },
+                { data: 'fdFechadeCierre' },
+                { data: 'fcUsuarioModificador' },
+                { data: 'fcNombreMotivo' }
+            ],
+            buttons: [
+                { extend: 'excelHtml5', text: 'EXCEL', messageTop: "Incidentes Cerrados", filename: "IncidentesCerrados", className: 'btn-outline-success btn-sm mr-1', exportOptions: { columns: [1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16] } },
+                { extend: 'csvHtml5', text: 'CSV', className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16] } },
+                { extend: 'copyHtml5', text: 'Copiar', className: 'btn-outline-primary btn-sm mr-1', exportOptions: { columns: [1, 2, 3] } },
+                { extend: 'print', text: 'Imprimir', className: 'btn-outline-primary btn-sm', exportOptions: { columns: [1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16] } }
+            ],
+        });
+
+        // Reutiliza el modal de Edicion en modo lectura (los incidentes cerrados no se editan,
+        // pero se puede ver el detalle). Si en el futuro quieren que sea read-only forzado,
+        // hay que ajustar el modal EdInsertarIncidenteModal para deshabilitar inputs cuando
+        // fiIDEstado == 5.
+        function VerIncidenteCerrado(fiIDIncidente) {
+            $.ajax({
+                url: "@Url.Action("EdInsertarIncidenteModal", "IncidenteMaestro")",
+                method: "get",
+                data: { fiid: fiIDIncidente },
+                success: function (resp) {
+                    ShowModalBigScroll(resp);
+                },
+                error: function () {
+                    toastr.error("Error al cargar el detalle del incidente.");
+                    CerrarModal();
+                }
+            });
+        }
+
+        function verBitacoraCerrado(fiIdIncidente) {
+            $.ajax({
+                url: '@Url.Action("BitacoraIncidente", "IncidenteMaestro")',
+                data: { fiIdIncidente: fiIdIncidente },
+                success: function (html) {
+                    ShowModalDerecho(html);
+                },
+                error: function () {
+                    toastr.error("Error al cargar la bitacora.");
+                }
+            });
+        }
+    </script>
+}

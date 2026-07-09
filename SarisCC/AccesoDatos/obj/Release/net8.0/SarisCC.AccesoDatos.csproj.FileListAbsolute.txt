@@ -1,0 +1,25 @@
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.deps.json
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.csproj.AssemblyReference.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.AssemblyInfoInputs.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.AssemblyInfo.cs
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.csproj.CoreCompileInputs.cache
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.sourcelink.json
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\refint\SarisCC.AccesoDatos.dll
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\PC\Documents\Proyectos\SarisCC\SarisCC\AccesoDatos\obj\Release\net8.0\ref\SarisCC.AccesoDatos.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.deps.json
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\bin\Release\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.csproj.AssemblyReference.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.AssemblyInfoInputs.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.AssemblyInfo.cs
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.csproj.CoreCompileInputs.cache
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\refint\SarisCC.AccesoDatos.dll
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\SarisCC.AccesoDatos.pdb
+C:\Users\Edgardo Mancia\Music\SarisCC\AccesoDatos\obj\Release\net8.0\ref\SarisCC.AccesoDatos.dll

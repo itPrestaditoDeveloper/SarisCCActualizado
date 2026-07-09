@@ -1,0 +1,281 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model CIConfiguracionInfraestructuraModel
+
+<div class="modal-header text-white bg-primary">
+    <h5 class="modal-title">Seleccionar Configuracion de Infraestructura (CIS)</h5>
+    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="row">
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Tipo de Configuracion</label>
+                        @Html.DropDownListFor(model => model.fiIDCI, new SelectList(ViewBag.ClasificacionCI, "Value", "Text"), null, new { @class = "form-control input-lg", @style = "width:100%;" })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Pais</label>
+                        @Html.DropDownListFor(model => model.fiIDPais, new SelectList(ViewBag.Pais, "Value", "Text"), null, new { @class = "form-control input-lg", @style = "width:100%;" })
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Region</label>
+                        <select id="fiIDRegion" class="form-select form-control">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-form-label">Ciudad</label>
+                        <select id="fiIDCiudad" class="form-select form-control">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="form-group">
+                    <table id="tablaSConfiguracionIfraestructura" class="table table-bordered table-striped w-100">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"><input type="checkbox" id="checkAllCIs" /></th>
+                                <th>Configuracion de Infraestructura</th>
+                                <th>Longitud</th>
+                                <th>Latitud</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                    
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+    <button type="button" class="btn btn-success" id="btnConfiguracionGuardar">Agregar seleccionados</button>
+</div>
+
+<script>
+
+    $(`#btnConfiguracionGuardar`).on(`click`,function(){
+        ConfiguracionInfrSeleccionadosIDs = [];
+        ConfiguracionInfrSeleccionadosDatos = [];
+
+        var tabla = $('#tablaSConfiguracionIfraestructura').DataTable();
+
+        // recorrer todos los seleccionados en TODAS las páginas
+        tabla.$(".chkCI:checked", { "page": "all" }).each(function () {
+            var id = parseInt($(this).val());
+            var nombre = $(this).data("nombre");
+            var longitud = $(this).data("longitud");
+            var latitud = $(this).data("latitud");
+
+            ConfiguracionInfrSeleccionadosIDs.push(id);
+
+            ConfiguracionInfrSeleccionadosDatos.push({
+                fiIDCIConfiguracion: id,
+                fcConfiguracion: nombre,
+                fcLongitud: longitud,
+                fcLatitud: latitud
+            });
+        });
+
+        //esta en la vista principal que es EdInsertarIncidenteModal
+        $("#fjConfiguracionInfr").val(JSON.stringify(ConfiguracionInfrSeleccionadosDatos));
+
+
+        console.log("IDs seleccionados:", ConfiguracionInfrSeleccionadosIDs);
+        console.log("Datos seleccionados:", ConfiguracionInfrSeleccionadosDatos);
+
+        // actualizar badge en formulario principal
+        $("#badgeCIs").text(ConfiguracionInfrSeleccionadosIDs.length + " seleccionados").removeClass("d-none");
+
+        // cerrar modal
+        $('#modalServicios').modal('hide');
+
+
+    })
+
+
+
+    $(document).ready(function () {
+        tablaConfiguracionInfraestructuraModal = $('#tablaSConfiguracionIfraestructura').DataTable({
+            paging: true,            // ya lo tienes
+            searching: true,
+            ordering: true,
+            //scrollY: "300px",        // altura máxima de la tabla
+            scrollCollapse: true,
+            scroller: true,          // scroll optimizado
+            destroy: true // permite reinicializar si es necesario
+        });
+    });
+
+
+    /////////////Acciones
+    // Seleccionar/deseleccionar todos en todas las páginas
+    $(document).on("click", "#checkAllCIs", function () {
+        var isChecked = $(this).is(":checked");
+
+        //para recorrer TODAS las filas, no solo las visibles
+        var tabla = $('#tablaSConfiguracionIfraestructura').DataTable();
+        tabla.$(".chkCI", { "page": "all" }).prop("checked", isChecked);
+    });
+
+    $(`#fiIDPais`).on(`change`, function(){
+        CambiarListadoRegion();
+        $("#fiIDCiudad").empty();
+    })
+     // Cambio en Región -> cargar ciudades
+    $("#fiIDRegion").on("change", function () {
+        CambiarListadoCiudad();
+    });
+
+    // Cuando cambie cualquiera de los 4 filtros
+    $("#fiIDCI, #fiIDCiudad").on("change", function () {
+        FiltrarCIs();
+    });
+
+
+    ///////////////Funciones 
+
+    function CambiarListadoRegion(piIdRegion = 0){
+        cargarSelectDinamico(
+            "@Url.Action("SelectRegionesPorPais", "LlenarCampos")",
+            `fiIDPais`,
+            `fiIDRegion`,
+            `fiIDPais`,
+            `modalServicios`,
+            piIdRegion
+        );
+    }
+
+    // Cargar ciudades por región
+    function CambiarListadoCiudad(piIdCiudad = 0) {
+        cargarSelectDinamico(
+            "@Url.Action("SelectCiudadesPorRegiones", "LlenarCampos")",
+            "fiIDRegion",    // input origen
+            "fiIDCiudad",    // select destino
+            "fiIDRegion",    // parámetro que espera el controlador
+            "modalServicios", // modal padre
+            piIdCiudad
+        );
+    }
+
+    function validarfiltroCIS(){
+        
+        let fbesValido = true;
+
+        const Camposcis = [
+            "fiIDCI",
+            "fiIDPais",
+            "fiIDRegion",
+            "fiIDCiudad"
+        ]
+
+        Camposcis.forEach(fcitem => {
+            if(IsNullOrEmptyOr0($(`#${fcitem}`).val())) {
+                fbesValido = false;
+            }
+        });
+
+        return fbesValido;
+    }
+
+    function FiltrarCIs() {
+        // no me gusta esta forma por que en la funcion del filtrado tambien esta pero weno Edgardo 29-09-2025
+        var fiIDCI = $("#fiIDCI").val();
+        var fiIDPais = $("#fiIDPais").val();
+        var fiIDRegion = $("#fiIDRegion").val();
+        var fiIDCiudad = $("#fiIDCiudad").val();
+
+        if(!validarfiltroCIS()) { return; }
+
+        // Llamar al backend
+        $.ajax({
+            url: "@Url.Action("CiFiltrado", "IncidenteMaestro")",
+            type: "POST",
+            data: {
+                fiIDCI: fiIDCI,
+                fiIDPais: fiIDPais,
+                fiIDRegion: fiIDRegion,
+                fiIDCiudad: fiIDCiudad
+            },
+            success: function (data) {
+                // Limpiar tabla
+                // var tbody = $("#tablaSConfiguracionIfraestructura tbody");
+                // tbody.empty();
+                tablaConfiguracionInfraestructuraModal.clear()
+
+                if (data && data.length > 0) {
+                $.each(data, function (i, item) {
+                    tablaConfiguracionInfraestructuraModal.row.add([
+                        `<input type="checkbox"
+                                class="chkCI"
+                                value="${item.fiIDCIConfiguracion}"
+                                data-nombre="${item.fcConfiguracion}"
+                                data-longitud="${item.fcLongitud}"
+                                data-latitud="${item.fcLatitud}" />`,
+                        item.fcConfiguracion,
+                        item.fcLongitud,
+                        item.fcLatitud
+                    ]);
+                });
+            }
+
+            tablaConfiguracionInfraestructuraModal.draw();
+            },
+            error: function () {
+                toastr.error("Ocurrió un error al consultar los CIs", "Error");
+            }
+        });
+
+    }
+
+
+
+
+    
+    
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

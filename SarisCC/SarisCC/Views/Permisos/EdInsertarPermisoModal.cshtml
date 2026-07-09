@@ -1,0 +1,90 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Seguridad
+@model PermisosModel
+
+@{
+    var esEdicion = (Model?.fiIDPermiso ?? 0) > 0;
+}
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@((esEdicion) ? "Actualizar" : "Guardar") Permiso</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDPermiso, new { id = "fiIDPermiso" })
+
+    <div class="form-group">
+        <label>Tipo</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcTipo, new { htmlAttributes = new { @class = "form-control", @id = "fcTipo", maxlength = "100", placeholder = "Ej. Usuarios, Gerencias, Incidentes" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Valor</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcValor, new { htmlAttributes = new { @class = "form-control", @id = "fcValor", maxlength = "100", placeholder = "Ej. Ver, Crear, Editar, Eliminar" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción (opcional)</label>
+        <div class="input-group mar-btm">
+            @Html.TextAreaFor(m => m.fcDescripcion, new { @class = "form-control", @id = "fcDescripcion", rows = "3", maxlength = "300", placeholder = "Descripción del permiso" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarPermiso()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarPermiso(){
+        var ok = true;
+        var fcTipo  = $('#fcTipo').val();
+        var fcValor = $('#fcValor').val();
+
+        if (IsNullOrEmptyOr0(fcTipo))  { marcarError('fcTipo');  ok = false; } else { eliminarError('fcTipo'); }
+        if (IsNullOrEmptyOr0(fcValor)) { marcarError('fcValor'); ok = false; } else { eliminarError('fcValor'); }
+
+        if (!ok) {
+            toastr.warning("Los campos Tipo y Valor son obligatorios.", "Validación");
+            return false;
+        }
+        return true;
+    }
+
+    function GuardarPermiso(){
+        if(!ValidarPermiso()) return;
+
+        var permiso = {
+            'fiIDPermiso': parseInt($('#fiIDPermiso').val() || 0),
+            'fcTipo': $('#fcTipo').val(),
+            'fcValor': $('#fcValor').val(),
+            'fcDescripcion': $('#fcDescripcion').val()
+        };
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Permisos")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(permiso),
+            success: function (response) {
+                if(response && response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaPermisos').DataTable().ajax.reload(null, false);
+                }else{
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

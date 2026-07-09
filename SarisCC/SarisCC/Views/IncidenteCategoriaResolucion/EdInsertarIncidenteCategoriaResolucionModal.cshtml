@@ -1,0 +1,68 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Incidentes
+@model IncidenteCategoriasResolucionModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDCategoriaResolucion > 0) ? "Actualizar" : "Guardar")) Categoría Resolución</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDCategoriaResolucion)
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreCategoria, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreCategoria" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcDescripcion, new { htmlAttributes = new { @class = "form-control", @id = "fcDescripcion" } })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarCategoriaResolucion()" class="btn btn-primary">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarCategoriaResolucion(){
+      var ok = true;
+      if (IsNullOrEmptyOr0($('#fcNombreCategoria').val())){marcarError("fcNombreCategoria"); ok=false}else{eliminarError("fcNombreCategoria")}
+      if (IsNullOrEmptyOr0($('#fcDescripcion').val())){marcarError("fcDescripcion"); ok=false}else{eliminarError("fcDescripcion")}
+      if(!ok){ toastr.warning("Todos los campos son obligatorios","Validación"); return false; }
+      return true;
+    }
+
+    function GuardarCategoriaResolucion(){
+      var item = {
+        'fiIDCategoriaResolucion': $('#fiIDCategoriaResolucion').val(),
+        'fcNombreCategoria': $('#fcNombreCategoria').val(),
+        'fcDescripcion': $('#fcDescripcion').val()
+      };
+      if(!ValidarCategoriaResolucion()) return false;
+
+      $.ajax({
+        url: "@Url.Action("EdInsertar", "IncidenteCategoriaResolucion")",
+        type: "POST",
+        contentType:"application/json; charset=utf-8",
+        data: JSON.stringify(item),
+        success: function(response){
+          if(response.fbSucces){
+            toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+            CerrarModal();
+            $('#tablaCategoriaResolucion').DataTable().ajax.reload(null,false);
+          }else{
+            toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+          }
+        },
+        error: function(){ toastr.error('Error inesperado, consulte con Sistemas','Error'); }
+      });
+    }
+</script>

@@ -1,0 +1,96 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Administracion
+@model GerenciasModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model?.fiIDGerencia ?? 0) > 0) ? "Actualizar" : "Guardar") Gerencia</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDGerencia, new { id = "fiIDGerencia" })
+
+    <div class="form-group">
+        <label>Nombre de la Gerencia</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreGerencia, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreGerencia", maxlength = "150", placeholder = "Nombre de la Gerencia" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Descripción</label>
+        <div class="input-group mar-btm">
+            @Html.TextAreaFor(m => m.fcDescripcion, new { @class = "form-control", @id = "fcDescripcion", rows = "3", maxlength = "300", placeholder = "Descripción (opcional)" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Usuario Responsable</label>
+        <div class="input-group mar-btm">
+            @if (ViewBag.ListadoUsuariosResponsables != null)
+            {
+                @Html.DropDownListFor(model => model.fiIDUsuarioResponsable,new SelectList(ViewBag.ListadoUsuariosResponsables, "Value", "Text", Model?.fiIDUsuarioResponsable),"", new { @class = "form-control", @id = "fiIDUsuarioResponsable", @style = "width:100%;" })
+            }
+            else
+            {
+                @Html.EditorFor(m => m.fiIDUsuarioResponsable, new { htmlAttributes = new { @class = "form-control", type = "number", @id = "fiIDUsuarioResponsable", placeholder = "ID del usuario responsable" } })
+                <small class="form-text text-muted">No se recibió el listado de usuarios. Ingrese el ID del responsable.</small>
+            }
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarGerencia()" class="btn btn-primary" id="BotonGuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    function ValidarGerencia() {
+        var fbcrearvalidacion = true;
+
+        var fcNombreGerencia = $('#fcNombreGerencia').val();
+        var fiIDUsuarioResponsable = $('#fiIDUsuarioResponsable').val();
+
+        if (IsNullOrEmptyOr0(fcNombreGerencia)) { marcarError('fcNombreGerencia'); fbcrearvalidacion = false; } else { eliminarError('fcNombreGerencia'); }
+        if (IsNullOrEmptyOr0(fiIDUsuarioResponsable)) { marcarError('fiIDUsuarioResponsable'); fbcrearvalidacion = false; } else { eliminarError('fiIDUsuarioResponsable'); }
+
+        if (!fbcrearvalidacion) {
+            toastr.warning("Todos los campos obligatorios deben completarse (y no pueden ser 0).", "Validación");
+            return false;
+        }
+        return true;
+    }
+
+    function GuardarGerencia() {
+        var Gerencia = {
+            'fiIDGerencia': parseInt($('#fiIDGerencia').val() || 0),
+            'fcNombreGerencia': $('#fcNombreGerencia').val(),
+            'fcDescripcion': $('#fcDescripcion').val(),
+            'fiIDUsuarioResponsable': parseInt($('#fiIDUsuarioResponsable').val() || 0)
+            // 'fbActivo': $('#fbActivo').is(':checked') // si lo agregas en el futuro
+        };
+
+        if (!ValidarGerencia()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Gerencias")", // tu acción POST que decide insertar/actualizar
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Gerencia),
+            success: function (response) {
+                if (response && response.fbSucces) {
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaGerencias').DataTable().ajax.reload(null, false);
+                } else {
+                    toastr.error(response?.fcMensaje || 'Error al guardar', 'Error');
+                }
+            },
+            error: function () {
+                toastr.error('Error inesperado, consulte con Sistemas', 'Error');
+            }
+        });
+    }
+</script>

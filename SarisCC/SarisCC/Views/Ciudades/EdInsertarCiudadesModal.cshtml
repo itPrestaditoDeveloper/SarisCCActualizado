@@ -1,0 +1,105 @@
+﻿@using SarisCC.AccesoDatos.Modelos.Localizacion
+@model CiudadesModel
+
+<div class="modal-header text-white bg-primary">
+    <h2 class="modal-title text-white">@(((@Model.fiIDCiudad > 0) ? "Actualizar" : "Guardar")) Ciudad</h2>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="mdi mdi-close-circle"></i></span>
+    </button>
+</div>
+
+<div class="modal-body">
+    @Html.HiddenFor(m => m.fiIDCiudad)
+
+    <div class="form-group">
+        <label>Nombre Ciudad</label>
+        <div class="input-group mar-btm">
+            @Html.EditorFor(m => m.fcNombreCiudad, new { htmlAttributes = new { @class = "form-control", @id = "fcNombreCiudad" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Pais</label>
+        <div class="input-group mar-btm">
+            @Html.DropDownListFor(model => model.fiIDPais, new SelectList(ViewBag.ListadoPaises, "Value", "Text"), "", new { @class = "form-control", @style = "width:100%;" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>ID Región</label>
+        <div class="input-group mar-btm">
+            <select id="fiIDRegion" class="form-select form-control">
+            </select>
+            @* @Html.EditorFor(m => m.fiIDRegion, new { htmlAttributes = new { @class = "form-control", type = "number", @id = "fiIDRegion" } }) *@
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" onclick="GuardarCiudad()" class="btn btn-primary" id="BotonBuardarModal">Guardar</button>
+    </div>
+</div>
+
+<script>
+    var liIDRegion = @Model.fiIDRegion;
+    $('.select2').select2({ dropdownParent: $("#ModalBasicoNormal") });
+
+    $(document).ready(function(){
+        if(liIDRegion>0)CambiarListadoRegion(liIDRegion);
+    });
+
+    function CambiarListadoRegion(piIdRegion = 0){
+        cargarSelectDinamico(
+            "@Url.Action("SelectRegionesPorPais", "LlenarCampos")",
+            `fiIDPais`,
+            `fiIDRegion`,
+            `fiIDPais`,
+            `ModalBasicoNormal`,
+            piIdRegion
+        );
+    }
+
+    $(`#fiIDPais`).on(`change`, function(){
+        CambiarListadoRegion()
+    })
+
+    function ValidarCiudad(){
+        var creareavalidacion = true;
+        var fcNombreCiudad = $(`#fcNombreCiudad`).val();
+        var fiIDRegion = $(`#fiIDRegion`).val();
+        if (IsNullOrEmptyOr0(fcNombreCiudad)){marcarError("fcNombreCiudad"); creareavalidacion = false}else{eliminarError("fcNombreCiudad")}
+        if (IsNullOrEmptyOr0(fiIDRegion)){marcarError("fiIDRegion"); creareavalidacion = false}else{eliminarError("fiIDRegion")}
+        if (!creareavalidacion) { toastr.warning("Todos los campos son obligatorios y no pueden ser 0", "Validación"); return false; }
+        return true;
+    }
+
+    function GuardarCiudad(){
+        var Ciudad = {
+            'fiIDCiudad': $(`#fiIDCiudad`).val(),
+            'fcNombreCiudad': $(`#fcNombreCiudad`).val(),
+            'fiIDRegion': parseInt($(`#fiIDRegion`).val() || 0),
+            //'fbActivo': $(`#fbActivo`).is(':checked')
+        };
+        if(!ValidarCiudad()) return false;
+
+        $.ajax({
+            url: "@Url.Action("EdInsertar", "Ciudades")",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(Ciudad),
+            success: function (response) {
+                if(response.fbSucces){
+                    toastr.success(response.fcMensaje || 'Operación exitosa', 'Éxito');
+                    CerrarModal();
+                    $('#tablaCiudades').DataTable().ajax.reload(null, false);
+                 }else{
+                    toastr.error(response.fcMensaje || 'Error al guardar', 'Error');
+                 }
+            },
+            error: function () {
+                toastr.error('Error Inesperado, consulte con Sistemas', 'Error');
+                CerrarModal();
+            }
+        });
+    }
+</script>
